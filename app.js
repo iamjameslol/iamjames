@@ -650,7 +650,7 @@ function initDetailPage() {
         if (/\.(gif|png|jpe?g|webp|avif)(\?|$)/i.test(u)) {
           return `<img src="${esc(u)}" alt="${esc(p.title)} preview" loading="lazy">`;
         }
-        return `<video src="${esc(u)}" poster="${esc(p.thumbnail)}" controls autoplay muted loop playsinline preload="auto" data-fallback="${esc(p.thumbnail)}" data-primary="${i === 0 ? "1" : "0"}"></video>`;
+        return `<video src="${esc(u)}" poster="${esc(p.thumbnail)}" controls muted loop playsinline preload="metadata" data-fallback="${esc(p.thumbnail)}" data-primary="${i === 0 ? "1" : "0"}"></video>`;
       })
       .join("");
   } else {
@@ -744,8 +744,9 @@ function initDetailPage() {
       </div>
     </section>
   `;
-  // Make project videos reliable: force muted autoplay, show poster, fall back to the thumbnail on error.
-  Array.from(root.querySelectorAll(".media-card video")).forEach((video) => {
+  // Make project videos reliable: muted, poster shown, thumbnail fallback on error, play only while on screen.
+  const detailVideos = Array.from(root.querySelectorAll(".media-card video"));
+  detailVideos.forEach((video) => {
     video.muted = true;
     video.defaultMuted = true;
     try { video.setAttribute("muted", ""); } catch (e) {}
@@ -760,13 +761,31 @@ function initDetailPage() {
     video.addEventListener("error", fallback);
     const src = video.querySelector("source");
     if (src) src.addEventListener("error", fallback);
-    const tryPlay = () => {
+  });
+  if (detailVideos.length) {
+    const tryPlay = (video) => {
       const pr = video.play();
       if (pr && pr.catch) pr.catch(function () {});
     };
-    if (video.readyState >= 2) tryPlay();
-    else video.addEventListener("loadeddata", tryPlay, { once: true });
-  });
+    if ("IntersectionObserver" in window) {
+      const videoObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const video = entry.target;
+            if (entry.isIntersecting) tryPlay(video);
+            else video.pause();
+          });
+        },
+        { threshold: 0.25 }
+      );
+      detailVideos.forEach((video) => videoObserver.observe(video));
+    } else {
+      detailVideos.forEach((video) => {
+        if (video.readyState >= 2) tryPlay(video);
+        else video.addEventListener("loadeddata", () => tryPlay(video), { once: true });
+      });
+    }
+  }
   initLightbox(root);
 
   const readBtn = document.getElementById("readBookBtn");
@@ -1004,9 +1023,30 @@ function initMusicPlayer() {
   const playIcon = toggle.querySelector(".play-icon");
   const pauseIcon = toggle.querySelector(".pause-icon");
 
+  // Remember the current song and position across pages in this tab.
+  const STATE_KEY = "iamjames-music";
+  let savedState = null;
+  try {
+    const raw = sessionStorage.getItem(STATE_KEY);
+    if (raw) savedState = JSON.parse(raw);
+  } catch (err) {}
   let index = 0;
+  if (savedState && Number.isInteger(savedState.i) && savedState.i >= 0 && savedState.i < songs.length) {
+    index = savedState.i;
+  }
   let isOpen = false;
   let lastActiveLyric = -1;
+  let lastSavedTime = -1;
+
+  let pageLeaving = false;
+  window.addEventListener("pagehide", () => { pageLeaving = true; });
+  window.addEventListener("beforeunload", () => { pageLeaving = true; });
+  const saveState = () => {
+    if (pageLeaving) return;
+    try {
+      sessionStorage.setItem(STATE_KEY, JSON.stringify({ i: index, t: audio.currentTime || 0 }));
+    } catch (err) {}
+  };
 
   const fmt = (s) => {
     if (!isFinite(s) || s < 0) s = 0;
@@ -1131,7 +1171,7 @@ function initMusicPlayer() {
       b.type = "button";
       b.className = "music-queue-item" + (i === index ? " is-current" : "");
       b.innerHTML =
-        '<span class="music-queue-art"><img src="' + esc(song.coverUrl) + '" alt=""></span>' +
+        '<span class="music-queue-art"><img src="' + esc(song.coverUrl) + '" alt="" loading="lazy"></span>' +
         '<span class="music-queue-text"><span class="music-queue-title">' + esc(song.title) + '</span><span class="music-queue-artist">' + esc(song.artist) + '</span></span>';
       b.addEventListener("click", () => {
         loadTrack(i, true);
@@ -1164,6 +1204,62 @@ function initMusicPlayer() {
     mpSeek.value = "0";
     renderLyrics();
     renderQueue();
+    updateMediaSession();
+  }
+
+  /* ---------- Lock-screen and headphone controls (Media Session) ---------- */
+  const hasMediaSession = "mediaSession" in navigator;
+  function updateMediaSession() {
+    if (!hasMediaSession) return;
+    const song = activeSong();
+    try {
+      if (typeof MediaMetadata !== "undefined") {
+        const artwork = [];
+        if (song.coverUrl) {
+          artwork.push({ src: new URL(song.coverUrl, location.href).href, sizes: "512x512" });
+        }
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: song.title,
+          artist: song.artist,
+          album: song.album || "",
+          artwork: artwork,
+        });
+      }
+    } catch (err) {}
+    const handlers = {
+      play: () => {
+        const pr = audio.play();
+        if (pr && pr.catch) pr.catch(function () {});
+      },
+      pause: () => audio.pause(),
+      previoustrack: () => goPrev(),
+      nexttrack: () => goNext(),
+      seekto: (d) => {
+        if (d && typeof d.seekTime === "number") audio.currentTime = d.seekTime;
+      },
+      seekbackward: (d) => {
+        audio.currentTime = Math.max(0, audio.currentTime - ((d && d.seekOffset) || 10));
+      },
+      seekforward: (d) => {
+        audio.currentTime = Math.min(audio.duration || 1e9, audio.currentTime + ((d && d.seekOffset) || 10));
+      },
+    };
+    Object.keys(handlers).forEach((name) => {
+      try {
+        navigator.mediaSession.setActionHandler(name, handlers[name]);
+      } catch (err) {}
+    });
+  }
+  function updateMediaPosition(t, d) {
+    if (!hasMediaSession || typeof navigator.mediaSession.setPositionState !== "function") return;
+    if (!isFinite(d) || d <= 0) return;
+    try {
+      navigator.mediaSession.setPositionState({
+        duration: d,
+        playbackRate: audio.playbackRate || 1,
+        position: Math.max(0, Math.min(t, d)),
+      });
+    } catch (err) {}
   }
 
   function setPlayingUI(playing) {
@@ -1173,6 +1269,11 @@ function initMusicPlayer() {
     mpPauseIcon.classList.toggle("hidden", !playing);
     mpDisc.classList.toggle("is-spinning", playing);
     toggle.setAttribute("aria-label", playing ? "Pause " + activeSong().title : "Play " + activeSong().title);
+    if (hasMediaSession) {
+      try {
+        navigator.mediaSession.playbackState = playing ? "playing" : "paused";
+      } catch (err) {}
+    }
   }
 
   function loadTrack(i, autoplay) {
@@ -1186,6 +1287,8 @@ function initMusicPlayer() {
     } else {
       setPlayingUI(false);
     }
+    lastSavedTime = -1;
+    saveState();
   }
 
   /* ---------- Controls ---------- */
@@ -1207,8 +1310,14 @@ function initMusicPlayer() {
   mpPrev.addEventListener("click", goPrev);
   audio.addEventListener("ended", goNext);
 
-  audio.addEventListener("play", () => setPlayingUI(true));
-  audio.addEventListener("pause", () => setPlayingUI(false));
+  audio.addEventListener("play", () => {
+    setPlayingUI(true);
+    updateMediaSession();
+  });
+  audio.addEventListener("pause", () => {
+    setPlayingUI(false);
+    saveState();
+  });
   audio.addEventListener("loadedmetadata", () => {
     if (isFinite(audio.duration) && audio.duration > 0) {
       mpSeek.max = String(audio.duration);
@@ -1222,6 +1331,11 @@ function initMusicPlayer() {
     mpCurrent.textContent = fmt(t);
     mpSeek.value = String(Math.min(t, d));
     highlightLyric(t);
+    updateMediaPosition(t, d);
+    if (Math.abs(t - lastSavedTime) > 1.5) {
+      lastSavedTime = t;
+      saveState();
+    }
   });
   mpSeek.addEventListener("input", () => {
     audio.currentTime = parseFloat(mpSeek.value);
@@ -1272,6 +1386,20 @@ function initMusicPlayer() {
   audio.src = activeSong().audioUrl;
   syncUI();
   setPlayingUI(false);
+  const restoreTime = savedState && savedState.i === index ? Number(savedState.t) || 0 : 0;
+  if (restoreTime > 0.5) {
+    const applyRestore = () => {
+      const d = isFinite(audio.duration) ? audio.duration : 0;
+      const t = d ? Math.min(restoreTime, Math.max(0, d - 1)) : restoreTime;
+      audio.currentTime = t;
+      timeEl.textContent = fmt(t);
+      mpCurrent.textContent = fmt(t);
+      mpSeek.value = String(t);
+      highlightLyric(t);
+    };
+    if (audio.readyState >= 1) applyRestore();
+    else audio.addEventListener("loadedmetadata", applyRestore, { once: true });
+  }
   window.closeMusicPlayer = closePlayer;
 }
 

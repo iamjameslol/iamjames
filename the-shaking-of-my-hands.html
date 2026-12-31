@@ -4,7 +4,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Official website for the novella The Shaking of My Hands by James Brentlinger." />
+  <meta name="description" content="Official website for the novella The Shaking of My Hands by James Brentlinger."
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="iamjames.lol" />
+  <meta property="og:title" content="The Shaking of My Hands" />
+  <meta property="og:description" content="Official website for the novella The Shaking of My Hands by James Brentlinger." />
+  <meta property="og:url" content="https://iamjames.vercel.app/the-shaking-of-my-hands.html" />
+  <meta property="og:image" content="https://iamjames.vercel.app/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="iamjames.lol logo: glasses and a laptop on a dark tile" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Shaking of My Hands" />
+  <meta name="twitter:description" content="Official website for the novella The Shaking of My Hands by James Brentlinger." />
+  <meta name="twitter:image" content="https://iamjames.vercel.app/og-image.jpg" />
+ />
   <title>The Shaking of My Hands</title>
   
   <!-- Favicon -->
@@ -95,7 +109,7 @@
           </div>
           <aside class="book-card glass-panel">
             <div class="book-visual">
-              <img src="./shaking-of-my-hands-assets/book.png" alt="The novella cover displayed on a dark panel" />
+              <img src="./shaking-of-my-hands-assets/book.png" alt="The novella cover displayed on a dark panel" loading="lazy" decoding="async" />
             </div>
             <div class="book-copy">
               <h3>The Novella</h3>
@@ -174,7 +188,7 @@
       <section id="author" class="author-section">
         <div class="container author-layout">
           <div class="author-avatar">
-            <img src="./shaking-of-my-hands-assets/portrait.png" alt="Portrait of James Brentlinger" />
+            <img src="./portrait.jpg" alt="Portrait of James Brentlinger" loading="lazy" decoding="async" />
           </div>
           <div class="author-copy">
             <span class="section-label">About the Author</span>
@@ -291,8 +305,8 @@
       });
     })();
   </script>
-  <script src="vendor/jszip.min.js?v=19"></script>
-  <script src="book-reader.js?v=19"></script>
+  <script src="vendor/jszip.min.js?v=20"></script>
+  <script src="book-reader.js?v=20"></script>
   <script>
     (function () {
       var btn = document.getElementById("readOnlineBtn");

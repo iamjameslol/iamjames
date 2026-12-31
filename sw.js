@@ -1,5 +1,7 @@
-/* iamjames service worker: offline shell, network-first so new versions show right away. */
-const CACHE = "iamjames-pwa-v5";
+/* iamjames service worker: offline shell, network-first so new versions show right away.
+   To start a fresh cache, change "version" in version.json. That is the only place to edit. */
+const CACHE_PREFIX = "iamjames-pwa-v";
+let CACHE = CACHE_PREFIX + "tmp";
 const CORE = [
   "./",
   "./index.html",
@@ -29,16 +31,33 @@ const CORE = [
 // Big media is left to the browser cache so the service worker cache stays small.
 const SKIP = ["/videos/", "/book/", "/glb/", "/wood/", "/music/", "/albumicon/", "/shaking-of-my-hands-assets/", "/screenshot/"];
 
+// Read the cache version from version.json so the name lives in one place.
+function readCacheVersion() {
+  return fetch("version.json", { cache: "no-store" })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => (data && data.version != null ? String(data.version).trim() : ""))
+    .catch(() => "");
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting())
+    readCacheVersion()
+      .then((v) => {
+        CACHE = CACHE_PREFIX + (v || "0");
+        return caches.open(CACHE).then((cache) => cache.addAll(CORE));
+      })
+      .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.map((key) => (key !== CACHE ? caches.delete(key) : undefined)))
+      Promise.all(
+        keys.map((key) =>
+          key.indexOf(CACHE_PREFIX) === 0 && key !== CACHE ? caches.delete(key) : undefined
+        )
+      )
     ).then(() => self.clients.claim())
   );
 });
