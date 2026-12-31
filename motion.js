@@ -54,15 +54,76 @@
     requestAnimationFrame(tick);
   }
 
-  /* ---- Page transition: no black overlay. Pages fade in smoothly instead. ---- */
+  /* ---- Page transition: alternating black and green bars sweep up on link clicks ---- */
+  const WIPE_KEY = "page-wipe";
+  const WIPE_BARS = 6;
+
+  function makeWipeBars() {
+    const wrap = document.createElement("div");
+    wrap.className = "page-transition";
+    wrap.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < WIPE_BARS; i++) {
+      const bar = document.createElement("span");
+      bar.className = "panel";
+      bar.style.setProperty("--i", i);
+      wrap.appendChild(bar);
+    }
+    return wrap;
+  }
+
   function injectPageTransition() {
-    // Clear any old wipe state left by earlier versions so pages never load with a black cover.
+    // Bars are shown when the page is reached through a link click, then slide away.
+    let came = false;
     try {
-      sessionStorage.removeItem("page-wipe");
+      came = sessionStorage.getItem(WIPE_KEY) === "1";
+      sessionStorage.removeItem(WIPE_KEY);
     } catch (err) {}
     document.querySelectorAll(".page-transition").forEach((el) => el.remove());
-    // Soft fade-in of the page itself.
     document.documentElement.classList.add("page-fade");
+    if (reduceMotion || !came) return;
+    const wrap = makeWipeBars();
+    wrap.classList.add("is-in", "is-instant");
+    document.body.appendChild(wrap);
+    void wrap.offsetWidth;
+    requestAnimationFrame(() => {
+      wrap.classList.remove("is-instant");
+      wrap.classList.add("is-out");
+    });
+    setTimeout(() => wrap.remove(), 1100);
+  }
+
+  function initPageTransition() {
+    if (reduceMotion) return;
+    let leaving = false;
+    document.addEventListener("click", (e) => {
+      if (leaving || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = e.target.closest ? e.target.closest("a[href]") : null;
+      if (!link || link.classList.contains("screenshot-item")) return;
+      if (link.target && link.target !== "_self") return;
+      if (link.hasAttribute("download")) return;
+      const href = link.getAttribute("href");
+      if (!href || href.startsWith("#") || /^(mailto:|tel:|javascript:)/i.test(href)) return;
+      let url;
+      try {
+        url = new URL(link.href, location.href);
+      } catch (err) {
+        return;
+      }
+      if (url.origin !== location.origin) return;
+      if (url.pathname === location.pathname && url.search === location.search) return;
+      e.preventDefault();
+      leaving = true;
+      try {
+        sessionStorage.setItem(WIPE_KEY, "1");
+      } catch (err) {}
+      const wrap = makeWipeBars();
+      document.body.appendChild(wrap);
+      void wrap.offsetWidth;
+      wrap.classList.add("is-in");
+      setTimeout(() => {
+        location.href = url.href;
+      }, 820);
+    });
   }
 
   /* ---- Split hero name into moving letters ---- */
@@ -295,6 +356,7 @@
   function boot() {
     injectBlobBackground();
     injectPageTransition();
+    initPageTransition();
     initPointerBlob();
     splitHero();
     initFlipWords();

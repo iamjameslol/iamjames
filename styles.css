@@ -295,7 +295,7 @@ button {
   }
 }
 
-/* ============= PAGE TRANSITION ============= */
+/* ============= PAGE TRANSITION (alternating black and green bars) ============= */
 .page-transition {
   position: fixed;
   inset: 0;
@@ -307,57 +307,19 @@ button {
 .page-transition .panel {
   flex: 1;
   height: 100%;
-  background: #0a0914;
-  border-right: 1px solid rgba(0, 255, 153, 0.12);
   transform: translateY(100%);
-  transition: transform 0.6s var(--ease);
+  transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+  transition-delay: calc(var(--i, 0) * 0.05s);
+  will-change: transform;
 }
 
-.page-transition .panel:last-child {
-  border-right: none;
-}
+.page-transition .panel:nth-child(odd) { background: #0a0914; }
+.page-transition .panel:nth-child(even) { background: #00ff99; }
 
-.page-transition.is-in .panel {
-  transform: translateY(0);
-}
-
-.page-transition.is-out .panel {
-  transform: translateY(-100%);
-}
-
-.page-transition.is-out .panel:nth-child(2) {
-  transition-delay: 0.05s;
-}
-.page-transition.is-out .panel:nth-child(3) {
-  transition-delay: 0.1s;
-}
-.page-transition.is-out .panel:nth-child(4) {
-  transition-delay: 0.15s;
-}
-.page-transition.is-out .panel:nth-child(5) {
-  transition-delay: 0.2s;
-}
-.page-transition.is-out .panel:nth-child(6) {
-  transition-delay: 0.25s;
-}
-.page-transition.is-in .panel:nth-child(1) {
-  transition-delay: 0s;
-}
-.page-transition.is-in .panel:nth-child(2) {
-  transition-delay: 0.05s;
-}
-.page-transition.is-in .panel:nth-child(3) {
-  transition-delay: 0.1s;
-}
-.page-transition.is-in .panel:nth-child(4) {
-  transition-delay: 0.15s;
-}
-.page-transition.is-in .panel:nth-child(5) {
-  transition-delay: 0.2s;
-}
-.page-transition.is-in .panel:nth-child(6) {
-  transition-delay: 0.25s;
-}
+.page-transition.is-in { pointer-events: all; }
+.page-transition.is-in .panel { transform: translateY(0); }
+.page-transition.is-out .panel { transform: translateY(-100%); }
+.page-transition.is-instant .panel { transition: none; }
 
 /* ============= NAV ============= */
 .nav {
@@ -4091,7 +4053,7 @@ html.lb-locked, html.lb-locked body { overflow: hidden; }
 }
 
 
-/* ============= SMOOTH PAGE FADE (replaces black wipe) ============= */
+/* ============= SMOOTH PAGE FADE ============= */
 @keyframes pageFadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -4102,8 +4064,6 @@ html.page-fade body {
 @media (prefers-reduced-motion: reduce) {
   html.page-fade body { animation: none; }
 }
-/* hide old wipe overlay if a cached page still has it */
-.page-transition { display: none !important; }
 
 
 /* ============= MUSIC PAGE (full-page player) ============= */
