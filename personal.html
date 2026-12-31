@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal | James Brentlinger</title>
+  <meta name="description" content="The personal side of James Brentlinger: speculative fiction, synthwave music, skills, and woodworking." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <meta name="theme-color" content="#0f0e1a">
+</head>
+
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="goo">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur"></feGaussianBlur>
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" result="goo"></feColorMatrix>
+        <feBlend in="SourceGraphic" in2="goo"></feBlend>
+      </filter>
+    </defs>
+  </svg>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">James <span class="brand-dot"></span><span class="brand-motto">I am James LOL</span></a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Main">
+          <a class="nav-link" data-nav="index.html" href="index.html">Professional</a>
+          <a class="nav-link" data-nav="projects.html" href="projects.html">Projects</a>
+          <a class="nav-link" data-nav="books.html" href="books.html">Books</a>
+          <a class="nav-link" data-nav="personal.html" href="personal.html">Personal</a>
+          <a class="nav-link" data-nav="contact.html" href="contact.html">Contact</a>
+        </nav>
+        <a class="nav-cta" href="contact.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+            <path d="M2 12h20"></path>
+          </svg>
+          Let's Talk
+        </a>
+        <button class="nav-burger" id="navBurger" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="close-btn" id="menuClose" aria-label="Close menu">✕</button>
+    <a data-nav="index.html" href="index.html">Professional</a>
+    <a data-nav="projects.html" href="projects.html">Projects</a>
+    <a data-nav="books.html" href="books.html">Books</a>
+    <a data-nav="personal.html" href="personal.html">Personal</a>
+    <a data-nav="contact.html" href="contact.html">Contact</a>
+  </div>
+
+  <main class="page">
+    <section class="page-hero">
+      <div class="container">
+        <a class="back-link" href="index.html">← Home</a>
+        <div class="page-hero-grid">
+          <div>
+            <p class="kicker reveal">About</p>
+            <h1 class="page-title">
+              <span class="line">Beyond the</span>
+              <span class="line green" data-split>lab bench.</span>
+            </h1>
+            <p class="page-sub reveal" data-delay="1">
+              Multi-discipline developer, designer, author, and musician. This is the short story of my work.
+            </p>
+          </div>
+          <div class="glb-viewer reveal" data-glb-viewer data-delay="1" role="img" aria-label="Rotating 3D model gallery"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:1rem">
+      <div class="container">
+        <div class="bio reveal">
+          <h2>About me</h2>
+          <p>James Brentlinger is an ABOC- and NCLEC-certified optician, optical dispenser, and optical laboratory technician based in Lexington, Kentucky, as well as a writer, software builder, 3D/hardware tinkerer, and visual/music creator.</p>
+          <p>At Pal Optical, his work spans patient dispensing, vision and medical insurance verification and claims (including Eyefinity OfficeMate/OMATESQL and ExamWRITER), wholesale lab coordination, and in-house lens surfacing and finishing. Outside the clinic, he develops offline-first web apps, desktop tools, mobile utilities, browser 3D games, ESP32 prototypes, hand-carved wood pieces, acrylic/fabric art, and promotional/music media for the band Claw Machine (without being a member of the band).</p>
+
+          <h3>Websites &amp; Hosted Platforms</h3>
+          <ul>
+            <li><strong>Portfolio &amp; Retro OS (iamjames.lol):</strong> Personal developer and creative hub featuring PORTO_OS.exe, interactive project modals, an EPUB reader, and a lyric-synced music player.</li>
+            <li><strong>Cloudflare Pages (aresprime.today) &amp; GitHub Pages (iamjameslol.github.io):</strong> Hosting for internal optical tools, PWAs, and experimental web builds.</li>
+            <li><strong>Pal Optical Web Presence &amp; Clinical/Ordering Apps:</strong> Multi-page Pal Optical site, P.O.S.T. (Pal Optical Slip Tool), CLOS (Contact Lens Ordering System), Pal OS Browser, HeyPT, Pal Optical Master Toolkit, OptiChart EHR, OptiView, ClockIn, Visus.Space (with EyeWrite Pro), OptiStep Academy, OptiTrak Remake Manager, and Opti-Calc 3D.</li>
+            <li><strong>Ocu-Sync (ocu-sync.com):</strong> HIPAA-oriented clinical messaging concept with BAA and privacy documentation.</li>
+          </ul>
+
+          <h3>GitHub, Software, 3D &amp; Hardware Projects</h3>
+          <ul>
+            <li><strong>Optical &amp; Lab Tooling:</strong> Pal Optical Simulator (Pal_Optical_Simulator.exe) with pixel-art surfacing and edging mini-games; Lab Pal (C++/Qt serial-port lab app); offline concepts including BevelMaster Pro (3D bevel modeling) and VisiCheck (progressive engraving ID).</li>
+            <li><strong>Desktop, Mobile &amp; AI Apps:</strong> EdgeShelf (Python/PySide6 edge dock for Linux Mint) with a Kotlin/Jetpack Compose Android IME clipboard sync keyboard; SoloForge 5e (local-first solo 5e RPG app); Chatty (OpenRouter character/chat web app); a zero-backend Novel Studio (novel-studio.html) wired to LM Studio/OpenRouter; a local Linux photo viewer/organizer; KinVault (Tauri v2 Linux genealogy app concept); One UI-inspired Android launcher work; and a local WeasyPrint MCP PDF server (pdf_server.py).</li>
+            <li><strong>3D Games &amp; Interactive Media:</strong> Browser/VR Three.js and React Three Fiber builds—including an open-world pirate sailing/boarding game, a 3D Bluey "Keepy Uppy" / Cardboard VR simulator, a 20-board 3D world-tour chess game, and a Claw Machine browser game.</li>
+            <li><strong>DIY Hardware &amp; Crafts:</strong> ESP32-2432S028R ("CYD") builds (voice AI chatbot in a carved wood enclosure, BLE sports scoreboard), hand-carved wooden sculptures/props (including a talking model train with a flashlight headlight), acrylic/plexiglass/tie painting, and Cricut/transfer apparel graphics.</li>
+          </ul>
+
+          <h3>Books &amp; Written Works</h3>
+          <ul>
+            <li><strong>The Unbroken Voice (2026):</strong> A 24-chapter alternate-history thriller. In a divided America ruled by the Ministry of Order, a young officer named Erich Vance finds a voice that will not stay silent.</li>
+            <li><strong>The Weight of the Booth (Nov 2026):</strong> Six-chapter Sopranos alternate-ending novella typeset to US Letter PDF.</li>
+            <li><strong>Pip the Blue Dino (Sep 2026):</strong> Illustrated children's picture book published via FlippingBook, paired with a promotional video and short-story adaptation.</li>
+            <li><strong>A Roman Witness (Romanus Execratus) (Sep 2026):</strong> A 20-chapter historical novel set in 33 AD Jerusalem. A young Roman aristocrat watches the last days of Jesus from the side of the empire.</li>
+            <li><strong>The Sound of Leaving: Elegies for the Ending of Things (Sep 2026):</strong> A poetry collection about grief, loss, and impermanence.</li>
+            <li><strong>Ares Prime (Mars Colony Sci-Fi Procedural) (Jun 2026):</strong> A 15-chapter science-fiction procedural. Detective Jax and Elara Vance work a murder case on Mars, between the poor mining sectors and the rich dome cities.</li>
+            <li><strong>The Shaking of My Hands (May 2026):</strong> A novella about a top pediatric neurosurgeon whose hands begin to shake. He loses his grip on his career and slides into addiction.</li>
+            <li><strong>The Dark Eyes Trilogy (May 2026):</strong> Three books — The Sump, The Spire, and The Static. After a cosmic pulse breaks the old world, a team of optical researchers and a leader named Elara fight for a city under a strange violet sky.</li>
+            <li><strong>Lifetimes Under Covers (May 2026):</strong> A Clearview Optical manager crashes and wakes in other lives — Costa Rica, New York, San Francisco — then returns to Ohio changed.</li>
+            <li><strong>Blind Spot (2026):</strong> A Clearview Optometry worker learns that the clean, effortless clinic hides a crime, and that someone is watching.</li>
+            <li><strong>Unseen Obsession (Dec 2026):</strong> A practical guide for faceless content creators on privacy, pricing, safety, and selling.</li>
+            <li><strong>Mia Gets an Eye Exam (May 2026):</strong> An illustrated children's book that shows young readers what an eye exam is like.</li>
+          </ul>
+
+          <div class="bio-actions">
+            <a class="btn btn-solid" href="books.html">Read Books</a>
+            <a class="btn btn-outline" href="projects.html">Browse projects</a>
+            <a class="btn btn-ghost" href="contact.html">Contact me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">James Brentlinger</p>
+        <p>© 2026 iamjames.lol · Developer, Author, and Musician</p>
+      </div>
+      <div class="footer-links">
+        <a href="projects.html">Projects</a>
+        <a href="personal.html">Personal</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://github.com/iamjameslol" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/iamjameslol" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="music-player">
+    <button class="player-art" id="playerArt" type="button" aria-label="Open music player">
+      <img id="playerArtImg" src="/albumicon/takeyouhome.png" alt="Take You Home album art">
+    </button>
+    <button class="player-toggle" id="playerToggle" aria-label="Play Take You Home">
+      <svg class="play-icon" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+      <svg class="pause-icon hidden" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="4" height="16"></rect><rect x="15" y="4" width="4" height="16"></rect></svg>
+    </button>
+    <div class="player-info">
+      <span class="player-title" id="playerTitle">Take You Home</span>
+      <span class="player-artist" id="playerArtist">James Brentlinger</span>
+    </div>
+    <span class="player-time" id="playerTime">0:00</span>
+    <button class="player-expand" id="playerExpand" type="button" aria-label="Open player with lyrics">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+    <audio id="bgAudio" src="/music/Take You Home.mp3" preload="metadata"></audio>
+  </div>
+
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/"}}</script>
+  <script type="module" src="glb-viewer.js?v=13"></script>
+  <script src="data/playlist.js?v=13"></script>
+  <script src="app.js?v=13"></script>
+  <script src="motion.js?v=13"></script>
+</body>
+
+</html>

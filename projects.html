@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | James Brentlinger</title>
+  <meta name="description" content="Featured projects and case studies by James Brentlinger: optical software, web apps, books, and woodworking." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <meta name="theme-color" content="#0f0e1a">
+</head>
+
+<body>
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">James <span class="brand-dot"></span><span class="brand-motto">I am James LOL</span></a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Main">
+          <a class="nav-link" data-nav="index.html" href="index.html">Professional</a>
+          <a class="nav-link" data-nav="projects.html" href="projects.html">Projects</a>
+          <a class="nav-link" data-nav="books.html" href="books.html">Books</a>
+          <a class="nav-link" data-nav="personal.html" href="personal.html">Personal</a>
+          <a class="nav-link" data-nav="contact.html" href="contact.html">Contact</a>
+        </nav>
+        <a class="nav-cta" href="contact.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+            <path d="M2 12h20"></path>
+          </svg>
+          Let's Talk
+        </a>
+        <button class="nav-burger" id="navBurger" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="close-btn" id="menuClose" aria-label="Close menu">✕</button>
+    <a data-nav="index.html" href="index.html">Professional</a>
+    <a data-nav="projects.html" href="projects.html">Projects</a>
+    <a data-nav="books.html" href="books.html">Books</a>
+    <a data-nav="personal.html" href="personal.html">Personal</a>
+    <a data-nav="contact.html" href="contact.html">Contact</a>
+  </div>
+
+  <main class="page">
+    <section class="page-hero">
+      <div class="container">
+        <a class="back-link" href="index.html">← Home</a>
+        <div class="page-hero-grid">
+          <div>
+            <h1 class="page-title">
+              <span class="line">Featured projects</span>
+              <span class="line green" data-split>and case studies.</span>
+            </h1>
+            <p class="page-sub">29 projects built · optical labs · web apps · books · woodworking</p>
+          </div>
+
+          <div class="node-diagram reveal" aria-hidden="true">
+            <svg viewBox="0 0 360 360" fill="none">
+              <g stroke="rgba(0,255,153,0.28)" stroke-dasharray="4 6">
+                <line x1="180" y1="180" x2="72" y2="64"></line>
+                <line x1="180" y1="180" x2="292" y2="66"></line>
+                <line x1="180" y1="180" x2="58" y2="180"></line>
+                <line x1="180" y1="180" x2="302" y2="184"></line>
+                <line x1="180" y1="180" x2="74" y2="296"></line>
+                <line x1="180" y1="180" x2="288" y2="296"></line>
+              </g>
+            </svg>
+            <span class="node" style="left:45px;top:37px">C++</span>
+            <span class="node" style="left:265px;top:39px">Qt</span>
+            <span class="node" style="left:31px;top:153px">TS</span>
+            <span class="node" style="left:275px;top:157px">React</span>
+            <span class="node" style="left:47px;top:269px">Py</span>
+            <span class="node" style="left:261px;top:269px">SQL</span>
+            <span class="node core">JB</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:1rem">
+      <div class="container">
+        <div class="exp-tabs reveal" id="projectFilters" role="tablist" aria-label="Project categories" style="margin-left:0"></div>
+        <div class="project-list" id="allProjects" style="margin-top:1.6rem"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">James Brentlinger</p>
+        <p>© 2026 iamjames.lol · Developer, Author, and Musician</p>
+      </div>
+      <div class="footer-links">
+        <a href="projects.html">Projects</a>
+        <a href="personal.html">Personal</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://github.com/iamjameslol" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/iamjameslol" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="music-player">
+    <button class="player-art" id="playerArt" type="button" aria-label="Open music player">
+      <img id="playerArtImg" src="/albumicon/takeyouhome.png" alt="Take You Home album art">
+    </button>
+    <button class="player-toggle" id="playerToggle" aria-label="Play Take You Home">
+      <svg class="play-icon" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+      <svg class="pause-icon hidden" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="4" height="16"></rect><rect x="15" y="4" width="4" height="16"></rect></svg>
+    </button>
+    <div class="player-info">
+      <span class="player-title" id="playerTitle">Take You Home</span>
+      <span class="player-artist" id="playerArtist">James Brentlinger</span>
+    </div>
+    <span class="player-time" id="playerTime">0:00</span>
+    <button class="player-expand" id="playerExpand" type="button" aria-label="Open player with lyrics">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+    <audio id="bgAudio" src="/music/Take You Home.mp3" preload="metadata"></audio>
+  </div>
+
+  <script src="data/playlist.js?v=13"></script>
+  <script src="app.js?v=13"></script>
+  <script src="motion.js?v=13"></script>
+</body>
+
+</html>

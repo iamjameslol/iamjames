@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>James Brentlinger | Developer, Author & Musician</title>
+  <meta name="description" content="Portfolio of James Brentlinger: systems developer, speculative fiction author, and synthwave musician." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f0e1a">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="goo">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur"></feGaussianBlur>
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" result="goo"></feColorMatrix>
+        <feBlend in="SourceGraphic" in2="goo"></feBlend>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Nav -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">James <span class="brand-dot"></span><span class="brand-motto">I am James LOL</span></a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Main">
+          <a class="nav-link" data-nav="index.html" href="index.html">Professional</a>
+          <a class="nav-link" data-nav="projects.html" href="projects.html">Projects</a>
+          <a class="nav-link" data-nav="books.html" href="books.html">Books</a>
+          <a class="nav-link" data-nav="personal.html" href="personal.html">Personal</a>
+          <a class="nav-link" data-nav="contact.html" href="contact.html">Contact</a>
+        </nav>
+        <a class="nav-cta" href="projects.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          Projects
+        </a>
+        <button class="nav-burger" id="navBurger" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="close-btn" id="menuClose" aria-label="Close menu">✕</button>
+    <a data-nav="index.html" href="index.html">Professional</a>
+    <a data-nav="projects.html" href="projects.html">Projects</a>
+    <a data-nav="books.html" href="books.html">Books</a>
+    <a data-nav="personal.html" href="personal.html">Personal</a>
+    <a data-nav="contact.html" href="contact.html">Contact</a>
+  </div>
+
+  <main class="page">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker reveal">Fullstack Developer</p>
+            <h1 class="hero-title">
+              <span class="line">Hello I'm</span>
+              <span class="line name" data-split>James</span>
+              <span class="line name" data-split>Brentlinger</span>
+            </h1>
+
+            <div class="badge-row reveal" data-delay="1">
+              <span class="badge">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2 2 7l10 5 10-5-10-5z"></path>
+                  <path d="m2 17 10 5 10-5"></path>
+                  <path d="m2 12 10 5 10-5"></path>
+                </svg>
+                Multidisciplinary Developer, Designer, Writer, Musician, Optician
+              </span>
+            </div>
+
+            <p class="hero-desc reveal" data-delay="2">
+              Pragmatic, detail-driven engineer shipping optical software, web apps and creative tools | Kentucky, USA
+            </p>
+
+            <div class="hero-actions reveal" data-delay="3">
+              <a class="btn btn-outline" href="projects.html">
+                View Projects
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </a>
+              <div class="socials">
+                <a href="https://github.com/iamjameslol" target="_blank" rel="noopener" aria-label="GitHub">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                  </svg>
+                </a>
+                <a href="https://linkedin.com/in/iamjameslol" target="_blank" rel="noopener" aria-label="LinkedIn">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.05c.53-1 1.83-2.2 3.77-2.2 4.03 0 4.78 2.65 4.78 6.1V24h-4v-8.3c0-1.98-.04-4.53-2.76-4.53-2.76 0-3.18 2.15-3.18 4.38V24h-4V8z"></path>
+                  </svg>
+                </a>
+                <a href="mailto:james@iamjames.lol" aria-label="Email">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="glb-viewer reveal" data-glb-viewer data-delay="1" role="img" aria-label="Rotating 3D model gallery"></div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat reveal">
+            <span class="stat-value" data-count="10" data-suffix="+">0</span>
+            <span class="stat-label">Years of experience</span>
+          </div>
+          <div class="stat reveal" data-delay="1">
+            <span class="stat-value" data-count="29" data-suffix="">0</span>
+            <span class="stat-label">Projects worked on</span>
+          </div>
+          <div class="stat reveal" data-delay="2">
+            <span class="stat-value" data-count="27" data-suffix="">0</span>
+            <span class="stat-label">Projects Deployed</span>
+          </div>
+          <div class="stat reveal" data-delay="3">
+            <span class="stat-value" data-count="14" data-suffix="">0</span>
+            <span class="stat-label">Books released</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience cards (Education-style) -->
+    <section class="section" id="experience-cards">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+            Experience
+          </h2>
+        </div>
+
+        <div class="edu-grid">
+          <article class="edu-card reveal">
+            <h3>Optical Systems Developer</h3>
+            <p class="edu-date">Jan 1, 2020 - Now</p>
+            <p class="edu-score">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"></path></svg>
+              10+ years
+            </p>
+            <p class="edu-note">Pal Optical - building P.O.S.T., the Pal Optical Toolkit, OptiTrak and OptiCalc</p>
+          </article>
+          <article class="edu-card reveal" data-delay="1">
+            <h3>Optician</h3>
+            <p class="edu-date">Jan 1, 2015 - Now</p>
+            <p class="edu-score">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"></path></svg>
+              10+ years
+            </p>
+            <p class="edu-note">Pal Optical - fitting lenses, working with prescriptions, and learning what a lab really needs</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Short Profile bento -->
+    <section class="section" id="profile" style="padding-top:0">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Short Profile</h2>
+        </div>
+
+        <div class="bento-b">
+          <div class="bb-card bb-big reveal">
+            <div class="bb-media">
+              <img src="thumbnails/palsim.png" alt="Pal Optical Simulator">
+            </div>
+            <div class="bb-overlay">
+              <h3>Developer building clean, reliable optical and web systems</h3>
+            </div>
+          </div>
+
+          <div class="bb-card bb-stack reveal" data-delay="1">
+            <p class="bb-label">My primary<br>tech stack</p>
+            <p class="bb-stack-title">C++, Qt, TypeScript</p>
+            <div class="bb-chips">
+              <span>Express</span>
+              <span>Next.js</span>
+              <span>TypeScript</span>
+              <span>.NET</span>
+              <span>Python</span>
+              <span>Go</span>
+              <span>Node.js</span>
+              <span>Tailwind</span>
+            </div>
+          </div>
+
+          <div class="bb-card bb-role reveal">
+            <h3>Optical Systems<br>Developer</h3>
+            <div class="bb-badge">
+              <div class="bb-badge-icon">JB</div>
+              <div>
+                <p class="bb-badge-title">Pal Optical - Optical Tools</p>
+                <p class="bb-badge-meta"><span class="green">●</span> Shipped · Since 2020</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bb-card bb-email reveal" data-delay="1">
+            <div class="bb-email-glow" aria-hidden="true"></div>
+            <h3>Do you want to ask a question?</h3>
+            <div>
+              <button class="bb-copy" type="button" data-copy-email>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                Copy my email address
+              </button>
+              <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="bb-card bb-scoop reveal" data-delay="2">
+            <div class="bb-scoop-bg" aria-hidden="true"></div>
+            <p class="bb-label">The Inside<br>Scoop</p>
+            <p class="bb-scoop-title">Between a lens formula, a chapter draft, and a synth patch</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent projects -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>A small selection of <span class="green">recent projects</span></h2>
+        </div>
+
+        <div class="proj-grid">
+          <a class="p-card reveal" href="project.html?id=post">
+            <div class="p-thumb"><img src="thumbnails/post.png" alt="P.O.S.T." loading="lazy"></div>
+            <h3>P.O.S.T. (Pal Optical Slip Tool)</h3>
+            <p>A streamlined internal web app handling daily optical orders, insurance logic and billing slips</p>
+            <div class="p-foot">
+              <div class="tags"><span class="tag">TypeScript</span><span class="tag">PWA</span><span class="tag">Optical</span></div>
+              <span class="p-link">Check project <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+          <a class="p-card reveal" data-delay="1" href="project.html?id=pal-toolkit">
+            <div class="p-thumb"><img src="thumbnails/palopticalmastertool.jpg" alt="Pal Optical Toolkit" loading="lazy"></div>
+            <h3>Pal Optical Toolkit</h3>
+            <p>All-in-one optical utility suite with 12+ calculators for the shop floor and lab bench</p>
+            <div class="p-foot">
+              <div class="tags"><span class="tag">TypeScript</span><span class="tag">PWA</span><span class="tag">Optics</span></div>
+              <span class="p-link">Check project <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+          <a class="p-card reveal" href="project.html?id=ocu-sync">
+            <div class="p-thumb"><img src="thumbnails/ocu-sync.png" alt="Ocu-Sync" loading="lazy"></div>
+            <h3>Ocu-Sync HIPAA Messaging</h3>
+            <p>Fully encrypted, HIPAA-compliant messaging and telemetry sharing for eye-care clinics</p>
+            <div class="p-foot">
+              <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Security</span></div>
+              <span class="p-link">Check project <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+          <a class="p-card reveal" data-delay="1" href="project.html?id=stop-rumpke">
+            <div class="p-thumb"><img src="thumbnails/stoprumpke.png" alt="StopRumpke.org" loading="lazy"></div>
+            <h3>StopRumpke.org</h3>
+            <p>Community protest and advocacy platform against a landfill expansion in Montgomery County, KY</p>
+            <div class="p-foot">
+              <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Advocacy</span></div>
+              <span class="p-link">Check site <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="browse-wrap reveal">
+          <a class="browse-btn" href="projects.html">
+            <span class="green">✦</span> Browse case studies
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- My Experience -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>My <span class="green">Experience</span></h2>
+        </div>
+
+        <div class="exp-cards">
+          <article class="exp-card reveal">
+            <span class="exp-emoji">💻</span>
+            <div>
+              <h3>Optical Systems Developer</h3>
+              <p>Built P.O.S.T., the Pal Optical Toolkit and OptiTrak - tools used every day in an optical lab. I own the work from requirements to deployment.</p>
+            </div>
+          </article>
+          <article class="exp-card reveal" data-delay="1">
+            <span class="exp-emoji">🧩</span>
+            <div>
+              <h3>Web App Developer</h3>
+              <p>Shipped clinic messaging, advocacy sites and PWA tools. I care about clean flows, offline use and real-time data.</p>
+            </div>
+          </article>
+          <article class="exp-card reveal" data-delay="2">
+            <span class="exp-emoji">✍️</span>
+            <div>
+              <h3>Author</h3>
+              <p>Wrote the novella The Shaking of My Hands and The Sump, Book 1 of the Dark Eyes trilogy. I explore cosmic horror and thrillers.</p>
+            </div>
+          </article>
+          <article class="exp-card reveal" data-delay="3">
+            <span class="exp-emoji">🎹</span>
+            <div>
+              <h3>Musician</h3>
+              <p>Compose synthwave and ambient tracks, and build my own chord, setlist and playback tools for live sets.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Journey -->
+    <section class="section" id="journey">
+      <div class="container">
+        <div class="journey-head reveal">
+          <h2>My journey report</h2>
+          <p>I've had the opportunity to build software across a variety of settings - from small shop tools to clinic platforms, mostly for optical and local teams. Here's my timeline of my journey</p>
+        </div>
+
+        <div class="timeline jr-timeline">
+          <div class="timeline-rail"><div class="timeline-fill"></div></div>
+
+          <article class="timeline-item jr-item reveal">
+            <span class="jr-year">2026</span>
+            <div class="jr-content">
+              <p>A busy year for the optical suite. P.O.S.T., the Pal Optical Master Toolkit and OptiTrak move into daily use, cutting manual math and keeping records clean. Reading Buddies and other learning apps also reach new users.</p>
+              <div class="jr-tags"><span>Optical</span><span>PWA</span><span>TypeScript</span></div>
+              <div class="jr-images">
+                <img src="thumbnails/post.png" alt="P.O.S.T." loading="lazy">
+                <img src="thumbnails/palsim.png" alt="Pal Optical Simulator" loading="lazy">
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item jr-item reveal">
+            <span class="jr-year">2025</span>
+            <div class="jr-content">
+              <p>Ocu-Sync brings secure messaging to eye-care teams. StopRumpke.org gives a local fight a clear online home. Requested tools for clinics, churches and community groups ship in the same year.</p>
+              <div class="jr-tags"><span>Healthcare</span><span>Advocacy</span><span>React</span></div>
+              <div class="jr-images">
+                <img src="thumbnails/ocu-sync.png" alt="Ocu-Sync" loading="lazy">
+                <img src="thumbnails/stoprumpke.png" alt="StopRumpke.org" loading="lazy">
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item jr-item reveal">
+            <span class="jr-year">2024</span>
+            <div class="jr-content">
+              <p>OptiCalc 3D and OptiChart bring real-time lens math to the desktop with C++ and Qt. The first version of the toolkit ships to the shop floor, and reading apps grow into the Bible study suite.</p>
+              <div class="jr-tags"><span>C++</span><span>Qt</span><span>OpenGL</span></div>
+              <div class="jr-images">
+                <img src="thumbnails/opticalc.png" alt="Opti-Calc 3D" loading="lazy">
+                <img src="thumbnails/optichart.png" alt="OptiChart" loading="lazy">
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item jr-item reveal">
+            <span class="jr-year">2023</span>
+            <div class="jr-content">
+              <p>Reading Buddies and SongBook ship for kids, teachers and worship teams. The first draft of the novella takes shape at night, and the first synthwave tracks come together.</p>
+              <div class="jr-tags"><span>Kotlin</span><span>Android</span><span>Writing</span></div>
+              <div class="jr-images">
+                <img src="thumbnails/bluey.png" alt="Reading Buddies" loading="lazy">
+                <img src="thumbnails/sb.jpg" alt="SongBook" loading="lazy">
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Let's Talk -->
+    <section class="cta talk-simple">
+      <div class="container reveal">
+        <h2>Let's <span class="green">Talk</span></h2>
+        <p>What led you here? What are you looking for? I would love to hear from you over a virtual coffee chat!</p>
+        <a class="btn btn-outline" href="contact.html">Let's get in touch</a>
+        <div class="talk-divider"></div>
+        <a class="peek-link" href="personal.html">Peer through my Personal Life</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">James Brentlinger</p>
+        <p>© 2026 iamjames.lol · Developer, Author, and Musician</p>
+      </div>
+      <div class="footer-socials">
+        <a href="https://github.com/iamjameslol" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" /></svg>
+        </a>
+        <a href="https://linkedin.com/in/iamjameslol" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.05c.53-1 1.83-2.2 3.77-2.2 4.03 0 4.78 2.65 4.78 6.1V24h-4v-8.3c0-1.98-.04-4.53-2.76-4.53-2.76 0-3.18 2.15-3.18 4.38V24h-4V8z"></path></svg>
+        </a>
+        <a href="mailto:james@iamjames.lol" aria-label="Email">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Music player -->
+  <div class="music-player">
+    <button class="player-art" id="playerArt" type="button" aria-label="Open music player">
+      <img id="playerArtImg" src="/albumicon/takeyouhome.png" alt="Take You Home album art">
+    </button>
+    <button class="player-toggle" id="playerToggle" aria-label="Play Take You Home">
+      <svg class="play-icon" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+      <svg class="pause-icon hidden" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="4" height="16"></rect><rect x="15" y="4" width="4" height="16"></rect></svg>
+    </button>
+    <div class="player-info">
+      <span class="player-title" id="playerTitle">Take You Home</span>
+      <span class="player-artist" id="playerArtist">James Brentlinger</span>
+    </div>
+    <span class="player-time" id="playerTime">0:00</span>
+    <button class="player-expand" id="playerExpand" type="button" aria-label="Open player with lyrics">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+    <audio id="bgAudio" src="/music/Take You Home.mp3" preload="metadata"></audio>
+  </div>
+
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/"}}</script>
+  <script type="module" src="glb-viewer.js?v=13"></script>
+  <script src="data/playlist.js?v=13"></script>
+  <script src="app.js?v=13"></script>
+  <script src="motion.js?v=13"></script>
+</body>
+
+</html>

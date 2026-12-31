@@ -1,0 +1,168 @@
+/* Book catalog for the static site. Files live in /public/book. */
+window.BOOKS = [
+  {
+    id: "the-unbroken-voice",
+    title: "The Unbroken Voice",
+    author: "James Brentlinger",
+    year: "2026",
+    kind: "Novel",
+    type: "epub",
+    epubUrl: "/book/the-unbroken-voice.epub",
+    coverUrl: "/book/the-unbroken-voice-cover.jpg",
+    tags: ["Alternate History", "Thriller"],
+    blurb: "In a divided America ruled by the Ministry of Order, a young officer finds a voice that will not stay silent. A 24-chapter alternate-history thriller."
+  },
+  {
+    id: "the-weight-of-the-booth",
+    title: "The Weight of the Booth",
+    author: "James Brentlinger",
+    year: "Nov 2026",
+    kind: "Novella",
+    type: "soon",
+    coverUrl: "",
+    tags: ["Novella"],
+    blurb: "A six-chapter Sopranos alternate-ending novella, typeset to US Letter PDF. Not online yet."
+  },
+  {
+    id: "pip-the-blue-dino",
+    title: "Pip the Blue Dino",
+    author: "James Brentlinger",
+    year: "Sep 2026",
+    kind: "Children's Book",
+    type: "soon",
+    coverUrl: "",
+    tags: ["Children's"],
+    blurb: "An illustrated children's picture book, with a promotional video and a short-story adaptation. Not online yet."
+  },
+  {
+    id: "a-roman-witness",
+    title: "A Roman Witness",
+    author: "James Brentlinger",
+    year: "Sep 2026",
+    kind: "Novel",
+    type: "epub",
+    epubUrl: "/book/a-roman-witness.epub",
+    coverUrl: "/book/a-roman-witness-cover.jpg",
+    tags: ["Historical Fiction"],
+    blurb: "Romanus Execratus. In 33 AD Jerusalem, a young Roman aristocrat watches the last days of Jesus from the side of the empire. A 20-chapter historical novel."
+  },
+  {
+    id: "the-sound-of-leaving",
+    title: "The Sound of Leaving",
+    author: "James Brentlinger",
+    year: "Sep 2026",
+    kind: "Poetry",
+    type: "pdf",
+    pdfUrl: "/book/the-sound-of-leaving-STANDARD-PRINT-READY.pdf",
+    coverUrl: "/book/the-sound-of-leaving-cover.jpg",
+    tags: ["Poetry", "Elegies"],
+    blurb: "Elegies for the Ending of Things. A short poetry collection about grief, loss, and impermanence."
+  },
+  {
+    id: "ares-prime",
+    title: "Ares Prime",
+    author: "James Brentlinger",
+    year: "Jun 2026",
+    kind: "Novel",
+    type: "epub",
+    epubUrl: "/book/ares-prime.epub",
+    coverUrl: "/book/ares-prime-cover.jpg",
+    tags: ["Sci-Fi", "Procedural"],
+    blurb: "Detective Jax and Elara Vance work a murder case on Mars, between the poor mining sectors and the rich dome cities. A 15-chapter sci-fi procedural."
+  },
+  {
+    id: "the-shaking-of-my-hands",
+    title: "The Shaking of My Hands",
+    author: "James Brentlinger",
+    year: "May 2026",
+    kind: "Novella",
+    type: "epub",
+    epubUrl: "/book/TheShaking.epub",
+    coverUrl: "/book/TheShaking.png",
+    tags: ["Fiction", "Novella"],
+    blurb: "A top pediatric neurosurgeon's hands start to shake. He loses his career and slides into addiction."
+  },
+  {
+    id: "the-sump",
+    title: "The Sump",
+    author: "James Brentlinger",
+    year: "May 2026",
+    kind: "Novel",
+    type: "epub",
+    epubUrl: "/book/the-sump.epub",
+    coverUrl: "/book/The Sump.png",
+    tags: ["Sci-Fi", "Dark Eyes Trilogy"],
+    blurb: "Book 1 of the Dark Eyes trilogy. After a cosmic pulse breaks the old world, a team of optical researchers uncovers a strange distortion."
+  },
+  {
+    id: "the-spire",
+    title: "The Spire",
+    author: "James Brentlinger",
+    year: "May 2026",
+    kind: "Novel",
+    type: "pdf",
+    pdfUrl: "/book/the-spire.pdf",
+    coverUrl: "/book/the-spire-cover.jpg",
+    tags: ["Sci-Fi", "Dark Eyes Trilogy"],
+    blurb: "Book 2 of the Dark Eyes trilogy. Elara leads the Spire as the violet atmosphere starts to turn aware."
+  },
+  {
+    id: "the-static",
+    title: "The Static",
+    author: "James Brentlinger",
+    year: "May 2026",
+    kind: "Novel",
+    type: "pdf",
+    pdfUrl: "/book/the-static.pdf",
+    coverUrl: "/book/the-static-cover.jpg",
+    tags: ["Sci-Fi", "Dark Eyes Trilogy"],
+    blurb: "Book 3 of the Dark Eyes trilogy. Elara and the last legionnaires face the second pulse and the god in the machine."
+  },
+  {
+    id: "lifetimes-under-covers",
+    title: "Lifetimes Under Covers",
+    author: "James Brentlinger",
+    year: "May 2026",
+    kind: "Novel",
+    type: "epub",
+    epubUrl: "/book/lifetimes-under-covers.epub",
+    coverUrl: "/book/lifetimes-under-covers-cover.jpg",
+    tags: ["Fiction", "Speculative"],
+    blurb: "A Clearview Optical manager crashes and wakes in other lives — Costa Rica, New York, San Francisco — then returns to Ohio changed."
+  },
+  {
+    id: "blind-spot",
+    title: "Blind Spot",
+    author: "James Brentlinger",
+    year: "2026",
+    kind: "Novel",
+    type: "epub",
+    epubUrl: "/book/blind-spot.epub",
+    coverUrl: "/book/blind-spot-cover.jpg",
+    tags: ["Thriller"],
+    blurb: "A Clearview Optometry worker learns that the clean, effortless clinic hides a crime, and that someone is watching."
+  },
+  {
+    id: "unseen-obsession",
+    title: "Unseen Obsession",
+    author: "James Brentlinger",
+    year: "Dec 2026",
+    kind: "Guide",
+    type: "pdf",
+    pdfUrl: "/book/unseen-obsession.pdf",
+    coverUrl: "/book/unseen-obsession-cover.jpg",
+    tags: ["Nonfiction", "Guide"],
+    blurb: "The creator's guide to absolute anonymity and untraceable seduction. Practical advice on privacy, pricing, safety, and selling as a faceless creator."
+  },
+  {
+    id: "mia-gets-an-eye-exam",
+    title: "Mia Gets an Eye Exam",
+    author: "James Brentlinger",
+    year: "May 2026",
+    kind: "Children's Book",
+    type: "soon",
+    coverUrl: "",
+    tags: ["Children's"],
+    blurb: "An illustrated children's book that shows young readers what an eye exam is like. Not online yet."
+  }
+];

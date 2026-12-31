@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Books | James Brentlinger</title>
+  <meta name="description" content="Read the books of James Brentlinger online: novels, a novella, and poetry." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap">
+  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <meta name="theme-color" content="#0f0e1a">
+</head>
+
+<body>
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">James <span class="brand-dot"></span><span class="brand-motto">I am James LOL</span></a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Main">
+          <a class="nav-link" data-nav="index.html" href="index.html">Professional</a>
+          <a class="nav-link" data-nav="projects.html" href="projects.html">Projects</a>
+          <a class="nav-link" data-nav="books.html" href="books.html">Books</a>
+          <a class="nav-link" data-nav="personal.html" href="personal.html">Personal</a>
+          <a class="nav-link" data-nav="contact.html" href="contact.html">Contact</a>
+        </nav>
+        <a class="nav-cta" href="contact.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+            <path d="M2 12h20"></path>
+          </svg>
+          Let's Talk
+        </a>
+        <button class="nav-burger" id="navBurger" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="close-btn" id="menuClose" aria-label="Close menu">✕</button>
+    <a data-nav="index.html" href="index.html">Professional</a>
+    <a data-nav="projects.html" href="projects.html">Projects</a>
+    <a data-nav="books.html" href="books.html">Books</a>
+    <a data-nav="personal.html" href="personal.html">Personal</a>
+    <a data-nav="contact.html" href="contact.html">Contact</a>
+  </div>
+
+  <main class="page">
+    <section class="page-hero books-hero">
+      <div class="container">
+        <a class="back-link" href="index.html">← Home</a>
+        <div class="page-hero-grid">
+          <div>
+            <p class="kicker reveal">Library</p>
+            <h1 class="page-title">
+              <span class="line">The</span>
+              <span class="line green" data-split>bookshelf.</span>
+            </h1>
+            <p class="page-sub reveal" data-delay="1">
+              Pick a book and read it here. Your place is saved on this device.
+            </p>
+          </div>
+          <div class="shelf-art reveal" data-delay="1" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section books-shelf-section" id="shelf">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>All <span class="green">books</span></h2>
+          <p>Novels, a novella, and poetry — all free to read.</p>
+        </div>
+        <div class="book-shelf" id="bookShelf"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">James Brentlinger</p>
+        <p>© 2026 iamjames.lol · Developer, Author, and Musician</p>
+      </div>
+      <div class="footer-links">
+        <a href="projects.html">Projects</a>
+        <a href="books.html">Books</a>
+        <a href="personal.html">Personal</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://github.com/iamjameslol" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/iamjameslol" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="music-player">
+    <button class="player-art" id="playerArt" type="button" aria-label="Open music player">
+      <img id="playerArtImg" src="/albumicon/takeyouhome.png" alt="Take You Home album art">
+    </button>
+    <button class="player-toggle" id="playerToggle" aria-label="Play Take You Home">
+      <svg class="play-icon" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+      <svg class="pause-icon hidden" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="4" height="16"></rect><rect x="15" y="4" width="4" height="16"></rect></svg>
+    </button>
+    <div class="player-info">
+      <span class="player-title" id="playerTitle">Take You Home</span>
+      <span class="player-artist" id="playerArtist">James Brentlinger</span>
+    </div>
+    <span class="player-time" id="playerTime">0:00</span>
+    <button class="player-expand" id="playerExpand" type="button" aria-label="Open player with lyrics">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+    <audio id="bgAudio" src="/music/Take You Home.mp3" preload="metadata"></audio>
+  </div>
+
+  <script src="data/books.js?v=13"></script>
+  <script src="data/playlist.js?v=13"></script>
+  <script src="vendor/jszip.min.js?v=13"></script>
+  <script src="book-reader.js?v=13"></script>
+  <script src="app.js?v=13"></script>
+  <script src="motion.js?v=13"></script>
+</body>
+
+</html>
