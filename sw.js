@@ -1,78 +1,71 @@
-const CACHE_NAME = 'iamjames-v4';
-const urlsToCache = [
-  '/',
-  '/index.html',
-  '/projects.html',
-  '/project.html',
-  '/personal.html',
-  '/contact.html',
-  '/styles.css',
-  '/app.js',
-  '/motion.js',
-  '/portrait.png',
-  '/the-shaking-of-my-hands.html',
-  '/manifest.json'
+/* iamjames service worker: offline shell, network-first so new versions show right away. */
+const CACHE = "iamjames-pwa-v5";
+const CORE = [
+  "./",
+  "./index.html",
+  "./projects.html",
+  "./project.html",
+  "./books.html",
+  "./personal.html",
+  "./contact.html",
+  "./the-shaking-of-my-hands.html",
+  "./styles.css",
+  "./app.js",
+  "./motion.js",
+  "./book-reader.js",
+  "./glb-viewer.js",
+  "./data/books.js",
+  "./manifest.json",
+  "./favicon.ico",
+  "./favicon-16x16.png",
+  "./favicon-32x32.png",
+  "./apple-touch-icon.png",
+  "./android-chrome-192x192.png",
+  "./android-chrome-512x512.png",
+  "./maskable-192x192.png",
+  "./maskable-512x512.png"
 ];
+// Big media is left to the browser cache so the service worker cache stays small.
+const SKIP = ["/videos/", "/book/", "/glb/", "/wood/", "/music/", "/albumicon/", "/shaking-of-my-hands-assets/", "/screenshot/"];
 
-// Install event - cache all static assets
-self.addEventListener('install', (event) => {
-  console.log('[Service Worker] Installing...');
+self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => {
-        console.log('[Service Worker] Caching app shell');
-        return cache.addAll(urlsToCache);
-      })
-      .then(() => self.skipWaiting())
+    caches.open(CACHE).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting())
   );
 });
 
-// Activate event - clean up old caches
-self.addEventListener('activate', (event) => {
-  console.log('[Service Worker] Activating...');
+self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cacheName) => {
-          if (cacheName !== CACHE_NAME) {
-            console.log('[Service Worker] Deleting old cache:', cacheName);
-            return caches.delete(cacheName);
-          }
-        })
-      );
-    }).then(() => self.clients.claim())
+    caches.keys().then((keys) =>
+      Promise.all(keys.map((key) => (key !== CACHE ? caches.delete(key) : undefined)))
+    ).then(() => self.clients.claim())
   );
 });
 
-// Fetch event - serve from cache, fallback to network
-self.addEventListener('fetch', (event) => {
-  event.respondWith(
-    caches.match(event.request)
-      .then((response) => {
-        // Return cached version if available
-        if (response) {
-          return response;
-        }
-        
-        // Clone the request because it's a one-time use stream
-        const fetchRequest = event.request.clone();
-        
-        return fetch(fetchRequest).then((response) => {
-          // Check if valid response
-          if (!response || response.status !== 200 || response.type !== 'basic') {
-            return response;
-          }
-          
-          // Clone the response because it's a one-time use stream
-          const responseToCache = response.clone();
-          
-          caches.open(CACHE_NAME)
-            .then((cache) => {
-              cache.put(event.request, responseToCache);
-            });
-          
-          return response;
-        });
-      })
-  );
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  if (req.headers.has("range")) return;
+  if (SKIP.some((part) => url.pathname.includes(part))) return;
+
+  const put = (response) => {
+    if (response && response.ok && response.status === 200) {
+      const copy = response.clone();
+      caches.open(CACHE).then((cache) => cache.put(req, copy));
+    }
+    return response;
+  };
+
+  if (req.mode === "navigate") {
+    event.respondWith(
+      fetch(req).then(put).catch(() =>
+        caches.match(req).then((hit) => hit || caches.match(new URL("index.html", self.registration.scope).href))
+      )
+    );
+    return;
+  }
+
+  event.respondWith(fetch(req).then(put).catch(() => caches.match(req)));
 });
