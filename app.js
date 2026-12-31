@@ -505,6 +505,7 @@ A key feature is the "Are my glasses ready?" order lookup. A customer enters an 
       "/screenshot/pal-optical/pal-optical5.png",
     ],
     liveUrl: "https://pal-optical-order-lookup-11i9f2.freebuff.site/",
+    videoUrl: "/videos/pal.mp4",
     tags: ["HTML", "PWA", "Order Lookup", "AI Concierge", "Local Business"],
   },
 ]);
