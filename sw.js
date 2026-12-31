@@ -6,6 +6,7 @@ const CORE = [
   "./projects.html",
   "./project.html",
   "./books.html",
+  "./music.html",
   "./personal.html",
   "./contact.html",
   "./the-shaking-of-my-hands.html",

@@ -1013,8 +1013,12 @@ function initMusicPlayer() {
   };
   const activeSong = () => songs[index];
 
-  /* ---------- Build overlay ---------- */
-  const overlay = document.createElement("div");
+  /* ---------- Build overlay (skip on the Music page: it has the player inline) ---------- */
+  const pageRoot = document.getElementById("musicPage");
+  if (pageRoot) document.documentElement.classList.add("music-page-on");
+  let overlay = null;
+  if (!pageRoot) {
+  overlay = document.createElement("div");
   overlay.className = "music-overlay";
   overlay.id = "musicOverlay";
   overlay.hidden = true;
@@ -1054,8 +1058,10 @@ function initMusicPlayer() {
     '</div>',
   ].join("\n");
   document.body.appendChild(overlay);
+  }
 
-  const $ = (id) => overlay.querySelector("#" + id);
+  const root = pageRoot || overlay;
+  const $ = (id) => root.querySelector("#" + id);
   const mpDisc = $("mpDisc");
   const mpDiscImg = $("mpDiscImg");
   const mpTitle = $("mpTitle");
@@ -1230,7 +1236,7 @@ function initMusicPlayer() {
 
   /* ---------- Open / close overlay ---------- */
   function openPlayer() {
-    if (isOpen) return;
+    if (!overlay || isOpen) return;
     isOpen = true;
     overlay.hidden = false;
     requestAnimationFrame(() => overlay.classList.add("is-open"));
@@ -1251,10 +1257,12 @@ function initMusicPlayer() {
 
   if (artBtn) artBtn.addEventListener("click", openPlayer);
   if (expandBtn) expandBtn.addEventListener("click", openPlayer);
-  mpClose.addEventListener("click", closePlayer);
-  overlay.addEventListener("click", (e) => {
-    if (e.target === overlay) closePlayer();
-  });
+  if (mpClose) mpClose.addEventListener("click", closePlayer);
+  if (overlay) {
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closePlayer();
+    });
+  }
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && isOpen) closePlayer();
   });

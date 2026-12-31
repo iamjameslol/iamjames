@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music | James Brentlinger</title>
+  <meta name="description" content="Listen to the music of James Brentlinger: synthwave tracks with synced lyrics and a full player." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap">
+  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f0e1a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="iamjames" />
+</head>
+
+<body class="music-page-body">
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">James <span class="brand-dot"></span><span class="brand-motto">I am James LOL</span></a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Main">
+          <a class="nav-link" data-nav="index.html" href="index.html">Professional</a>
+          <a class="nav-link" data-nav="projects.html" href="projects.html">Projects</a>
+          <a class="nav-link" data-nav="books.html" href="books.html">Books</a>
+          <a class="nav-link" data-nav="music.html" href="music.html">Music</a>
+          <a class="nav-link" data-nav="personal.html" href="personal.html">Personal</a>
+          <a class="nav-link" data-nav="contact.html" href="contact.html">Contact</a>
+        </nav>
+        <a class="nav-cta" href="contact.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+            <path d="M2 12h20"></path>
+          </svg>
+          Let's Talk
+        </a>
+        <button class="nav-burger" id="navBurger" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="close-btn" id="menuClose" aria-label="Close menu">✕</button>
+    <a data-nav="index.html" href="index.html">Professional</a>
+    <a data-nav="projects.html" href="projects.html">Projects</a>
+    <a data-nav="books.html" href="books.html">Books</a>
+    <a data-nav="music.html" href="music.html">Music</a>
+    <a data-nav="personal.html" href="personal.html">Personal</a>
+    <a data-nav="contact.html" href="contact.html">Contact</a>
+  </div>
+
+  <main class="page music-page">
+    <section class="page-hero books-hero">
+      <div class="container">
+        <a class="back-link" href="index.html">← Home</a>
+        <div class="page-hero-grid">
+          <div>
+            <p class="kicker reveal">Music</p>
+            <h1 class="page-title">
+              <span class="line">The</span>
+              <span class="line green" data-split>music.</span>
+            </h1>
+            <p class="page-sub reveal" data-delay="1">
+              Synthwave tracks by James Brentlinger. Press play, follow the synced lyrics, and flip through the queue.
+            </p>
+          </div>
+          <div class="shelf-art reveal" data-delay="1" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section music-page-section">
+      <div class="container">
+        <div class="music-page-card reveal" id="musicPage">
+          <div class="music-head">
+            <span class="music-kicker"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg> Now playing</span>
+            <div class="music-head-right">
+              <span class="music-count" id="mpCount">1 / 13</span>
+            </div>
+          </div>
+          <div class="music-body">
+            <div class="music-stage">
+              <div class="music-disc" id="mpDisc"><img id="mpDiscImg" alt=""></div>
+              <h2 class="music-title" id="mpTitle"></h2>
+              <p class="music-artist" id="mpArtist"></p>
+              <div class="music-progress">
+                <input type="range" id="mpSeek" min="0" max="100" value="0" step="0.1" aria-label="Seek">
+                <div class="music-times"><span id="mpCurrent">0:00</span><span id="mpDuration">0:00</span></div>
+              </div>
+              <div class="music-controls">
+                <button type="button" id="mpPrev" aria-label="Previous track"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"></polygon><rect x="5" y="4" width="2.4" height="16"></rect></svg></button>
+                <button type="button" id="mpPlay" class="music-play" aria-label="Play or pause"><svg class="mp-play-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg><svg class="mp-pause-icon hidden" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="4" height="16"></rect><rect x="15" y="4" width="4" height="16"></rect></svg></button>
+                <button type="button" id="mpNext" aria-label="Next track"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"></polygon><rect x="16.6" y="4" width="2.4" height="16"></rect></svg></button>
+              </div>
+            </div>
+            <div class="music-side">
+              <div class="music-side-head">
+                <span class="music-side-label">Synced lyrics</span>
+                <button type="button" class="music-queue-btn" id="mpQueueToggle">Queue (13)</button>
+              </div>
+              <div class="music-lyrics" id="mpLyrics"></div>
+              <div class="music-queue hidden" id="mpQueue"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">James Brentlinger</p>
+        <p>© 2026 iamjames.lol · Developer, Author, and Musician</p>
+      </div>
+      <div class="footer-links">
+        <a href="projects.html">Projects</a>
+        <a href="books.html">Books</a>
+        <a href="personal.html">Personal</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://github.com/iamjameslol" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/iamjameslol" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="music-player">
+    <button class="player-art" id="playerArt" type="button" aria-label="Open music player">
+      <img id="playerArtImg" src="/albumicon/takeyouhome.png" alt="Take You Home album art">
+    </button>
+    <button class="player-toggle" id="playerToggle" aria-label="Play Take You Home">
+      <svg class="play-icon" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+      <svg class="pause-icon hidden" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="4" height="16"></rect><rect x="15" y="4" width="4" height="16"></rect></svg>
+    </button>
+    <div class="player-info">
+      <span class="player-title" id="playerTitle">Take You Home</span>
+      <span class="player-artist" id="playerArtist">James Brentlinger</span>
+    </div>
+    <span class="player-time" id="playerTime">0:00</span>
+    <button class="player-expand" id="playerExpand" type="button" aria-label="Open player with lyrics">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+    <audio id="bgAudio" src="/music/Take You Home.mp3" preload="metadata"></audio>
+  </div>
+
+  <script src="data/books.js?v=15"></script>
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/"}}</script>
+  <script src="data/playlist.js?v=16"></script>
+  <script src="app.js?v=16"></script>
+  <script src="motion.js?v=16"></script>
+</body>
+
+</html>

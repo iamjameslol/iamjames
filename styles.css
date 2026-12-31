@@ -4104,3 +4104,45 @@ html.page-fade body {
 }
 /* hide old wipe overlay if a cached page still has it */
 .page-transition { display: none !important; }
+
+
+/* ============= MUSIC PAGE (full-page player) ============= */
+html.music-page-on .music-player { display: none; }
+.music-page .page-hero { padding-top: 1.4rem; padding-bottom: 0.4rem; }
+.music-page .page-title { font-size: clamp(2.3rem, 5vw, 3.6rem); }
+.music-page-section { padding-top: 0.6rem; }
+.music-page-card {
+  background: var(--card);
+  border: 1px solid var(--border-2);
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 40px 100px -40px rgba(0, 0, 0, 0.9);
+}
+.music-page-card .music-body { min-height: 520px; }
+.music-page-card .music-stage { padding: 2rem 1.5rem 1.6rem; }
+.music-page-card .music-disc {
+  width: min(300px, 60vw);
+  border-width: 3px;
+  box-shadow: 0 0 70px -14px rgba(0, 255, 153, 0.5);
+  margin-bottom: 1.2rem;
+}
+.music-page-card .music-title { font-size: 1.35rem; }
+.music-page-card .music-artist { font-size: 0.74rem; margin-bottom: 1rem; }
+.music-page-card .music-progress { max-width: 420px; }
+.music-page-card .music-lyrics,
+.music-page-card .music-queue { max-height: 420px; }
+.music-page-card .music-lyric { font-size: 0.9rem; }
+.music-page-card .music-lyric.is-active { font-size: 1.12rem; }
+@media (min-width: 780px) {
+  .music-page-card .music-stage { padding: 2.4rem 2rem; }
+  .music-page-card .music-disc { width: min(330px, 34vw); }
+  .music-page-card .music-side { flex: 0 0 430px; width: 430px; height: auto; padding: 1.2rem 1.4rem 1.4rem; }
+}
+@media (max-width: 779px) {
+  .music-page-card .music-body { min-height: 0; }
+  .music-page-card .music-side { flex: 0 0 auto; height: auto; }
+  .music-page-card .music-lyrics,
+  .music-page-card .music-queue { max-height: 300px; }
+}
