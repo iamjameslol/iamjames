@@ -508,6 +508,29 @@ A key feature is the "Are my glasses ready?" order lookup. A customer enters an 
     videoUrl: "/videos/pal.mp4",
     tags: ["HTML", "PWA", "Order Lookup", "AI Concierge", "Local Business"],
   },
+  {
+    id: "thorns",
+    title: "Thorns — Private AI Companion App",
+    shortTitle: "Thorns",
+    category: "Android App",
+    outcome: "Native AI companion",
+    description: `Thorns is an adults-only AI companion app for Android. The client is a fully native app, built with Kotlin and Jetpack Compose. The backend is a small Next.js server that handles accounts, streamed chat, photo uploads, journal memories, and streaming voice.
+Each companion has a name, tagline, backstory, cover photo, and voice. Thorns remembers the story in three layers: the latest 20 messages, pinned "key memories" that stay in every prompt, and long-term vector memories. On each turn the server finds older messages and journal notes that match the current topic and adds them to the reply.
+Replies stream in word by word. You can edit or regenerate messages, read any reply aloud, and attach your own photos. Calls are full-screen, with a soft halo and waveform. Speech recognition turns your words into text, the reply comes back as streamed speech, and the call listens again. If the online voice service is not set up, the app uses the phone's own speech engine.
+The app has no content filter, and every companion is fictional. A curated list shows only uncensored models for roleplay. All provider keys stay on the server and never go into the app. Uploads are checked by real file type, and files get links that are hard to guess.`,
+    summary: "An adults-only AI companion app for Android: streamed chat, voice calls, photos, journal memories, and companions that remember.",
+    thumbnail: "/thumbnails/thorns.png",
+    images: [
+      "/screenshot/thorns/thorns1.png",
+      "/screenshot/thorns/thorns2.png",
+      "/screenshot/thorns/thorns3.png",
+      "/screenshot/thorns/thorns4.png",
+      "/screenshot/thorns/thorns5.png",
+      "/screenshot/thorns/thorns6.png",
+    ],
+    videoUrl: "/videos/thorns.mp4",
+    tags: ["Kotlin", "Jetpack Compose", "Next.js", "AI", "Voice", "Android"],
+  },
 ]);
 
 const SKILLS = (window.SKILLS = {
