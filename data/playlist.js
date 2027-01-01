@@ -876,5 +876,45 @@ window.PLAYLIST = [
         [53, 57, 60]  // F
       ]
     }
+  },
+  {
+    id: "user-gods-chosen-people",
+    coverUrl: "/albumicon/godschosenpeople.jpg",
+    title: "Gods Chosen People (Remastered)",
+    artist: "James Brentlinger",
+    album: "Self-Released",
+    duration: 61,
+    audioUrl: "/music/Gods Chosen People (Remastered).mp3",
+    lyrics: [
+      { time: 0.36, text: "I heard on the news one time" },
+      { time: 3.74, text: "there's no innocent kids in Palestine" },
+      { time: 7.9, text: "what an awful thing to say" },
+      { time: 11.52, text: "as you keep on dropping bombs" },
+      { time: 15.72, text: "I saw on the news today" },
+      { time: 18.96, text: "a mother holding her 2 year old but wait" },
+      { time: 22.84, text: "that little girl" },
+      { time: 24.22, text: "was cold and lifeless in her arms" },
+      { time: 29.64, text: "but what's the harm" },
+      { time: 31.56, text: "in just another" },
+      { time: 34.74, text: "senseless act of war" },
+      { time: 37.54, text: "paid for by America" },
+      { time: 40.52, text: "it's not genocide" },
+      { time: 42.66, text: "it's just support" },
+      { time: 45.18, text: "we're forever" },
+      { time: 46.7, text: "at Israeli beck and call" },
+      { time: 51.78, text: "who knew gods chosen people" },
+      { time: 54.56, text: "would one day" },
+      { time: 55.86, text: "damn us all" }
+    ],
+    audioParams: {
+      tempo: 100,
+      type: 'acoustic',
+      chords: [
+        [50, 53, 57], // Dm
+        [48, 52, 55], // C
+        [46, 50, 53], // Bb
+        [45, 49, 52]  // A
+      ]
+    }
   }
 ];

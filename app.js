@@ -1124,6 +1124,22 @@ function initMusicPlayer() {
   document.body.appendChild(overlay);
   }
 
+  /* ---------- Translucent flag overlay on the Music page for one song ---------- */
+  const FLAG_SONG_ID = "user-gods-chosen-people";
+  let flagOverlay = null;
+  if (pageRoot) {
+    flagOverlay = document.createElement("div");
+    flagOverlay.className = "flag-overlay";
+    flagOverlay.setAttribute("aria-hidden", "true");
+    flagOverlay.innerHTML =
+      '<div class="flag-overlay-stripes"><span class="flag-triangle"></span></div>';
+    document.body.appendChild(flagOverlay);
+  }
+  function updateFlagOverlay() {
+    if (!flagOverlay) return;
+    flagOverlay.classList.toggle("is-on", activeSong().id === FLAG_SONG_ID);
+  }
+
   const root = pageRoot || overlay;
   const $ = (id) => root.querySelector("#" + id);
   const mpDisc = $("mpDisc");
@@ -1228,6 +1244,7 @@ function initMusicPlayer() {
     renderLyrics();
     renderQueue();
     updateMediaSession();
+    updateFlagOverlay();
   }
 
   /* ---------- Lock-screen and headphone controls (Media Session) ---------- */
