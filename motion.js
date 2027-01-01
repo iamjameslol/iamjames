@@ -54,36 +54,95 @@
     requestAnimationFrame(tick);
   }
 
-  /* ---- Page transition: the page turns off like an old TV (collapses to a line over black),
-         then the next page turns on from that line ---- */
+  /* ---- Page transition: a dark cover made of horizontal stripes fills the screen
+         like scanlines, then lifts away on the new page (same idea as elementis.co) ---- */
   const WIPE_KEY = "page-wipe";
-  const TV_OFF_MS = 560; // page collapses to a line, then we leave
-  const TV_ON_MS = 720; // new page opens from the line, then classes are removed
+  const SCAN_STRIPES = 30; // number of horizontal stripes in the cover
+  const SCAN_TAIL = 8; // stripes that are only part filled at the moving edge
+  const SCAN_MS = 640; // time for the cover to fill, and to lift away
+
+  /* Build the CSS mask for the cover at progress p (0 = hidden, 1 = full cover). */
+  function scanMask(p) {
+    const parts = [];
+    for (let i = 0; i < SCAN_STRIPES; i++) {
+      const a = (i / SCAN_STRIPES) * 100;
+      const b = ((i + 1) / SCAN_STRIPES) * 100;
+      let f = (p * (SCAN_STRIPES + SCAN_TAIL) - i) / SCAN_TAIL;
+      f = f < 0 ? 0 : f > 1 ? 1 : f;
+      if (f <= 0) {
+        parts.push("transparent " + a + "% " + b + "%");
+      } else if (f >= 1) {
+        parts.push("#000 " + a + "% " + b + "%");
+      } else {
+        const cut = a + (b - a) * f;
+        parts.push("#000 " + a + "% " + cut + "%, transparent " + cut + "% " + b + "%");
+      }
+    }
+    return "linear-gradient(0deg, " + parts.join(", ") + ")";
+  }
+
+  function runScan(el, from, to, onDone) {
+    if (reduceMotion) {
+      if (onDone) onDone();
+      return;
+    }
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / SCAN_MS);
+      el.style.setProperty("--mask-gradient", scanMask(from + (to - from) * t));
+      if (t < 1) requestAnimationFrame(step);
+      else if (onDone) onDone();
+    };
+    el.style.setProperty("--mask-gradient", scanMask(from));
+    requestAnimationFrame(step);
+  }
+
+  function makeScanCover(full) {
+    const el = document.createElement("div");
+    el.className = "page-scan";
+    el.setAttribute("aria-hidden", "true");
+    el.style.setProperty("--mask-gradient", scanMask(full ? 1 : 0));
+    return el;
+  }
 
   function injectPageTransition() {
-    // If we came from a link click, the new page turns on like a TV.
+    // If we came from a link click, lift the cover off the new page.
     let came = false;
     try {
       came = sessionStorage.getItem(WIPE_KEY) === "1";
       sessionStorage.removeItem(WIPE_KEY);
     } catch (err) {}
-    document.documentElement.classList.remove("tv-backdrop");
-    document.body.classList.remove("tv-off", "tv-on");
-    document.body.style.transformOrigin = "";
-    if (reduceMotion || !came) return;
-    document.documentElement.classList.add("tv-backdrop");
-    document.body.style.transformOrigin = "50% " + (window.scrollY + window.innerHeight / 2) + "px";
-    document.body.classList.add("tv-on");
-    window.setTimeout(() => {
-      document.documentElement.classList.remove("tv-backdrop");
-      document.body.classList.remove("tv-on");
-      document.body.style.transformOrigin = "";
-    }, TV_ON_MS);
+    document.querySelectorAll(".page-scan").forEach((el) => el.remove());
+    const clear = () => {
+      document.querySelectorAll(".page-scan").forEach((el) => el.remove());
+      document.documentElement.classList.remove("page-arrive");
+    };
+    if (reduceMotion || !came) {
+      clear();
+      return;
+    }
+    // The head script already painted a black cover (html.page-arrive). Swap it for
+    // the striped cover at full, then lift it.
+    const el = makeScanCover(true);
+    document.body.appendChild(el);
+    document.documentElement.classList.remove("page-arrive");
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        runScan(el, 1, 0, clear);
+      });
+    });
   }
 
   function initPageTransition() {
     if (reduceMotion) return;
     let leaving = false;
+    // If the browser restores this page from back/forward cache, drop any cover.
+    window.addEventListener("pageshow", (ev) => {
+      if (!ev.persisted) return;
+      leaving = false;
+      document.querySelectorAll(".page-scan").forEach((el) => el.remove());
+      document.documentElement.classList.remove("page-arrive");
+    });
     document.addEventListener("click", (e) => {
       if (leaving || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const link = e.target.closest ? e.target.closest("a[href]") : null;
@@ -105,12 +164,11 @@
       try {
         sessionStorage.setItem(WIPE_KEY, "1");
       } catch (err) {}
-      document.documentElement.classList.add("tv-backdrop");
-      document.body.style.transformOrigin = "50% " + (window.scrollY + window.innerHeight / 2) + "px";
-      document.body.classList.add("tv-off");
-      window.setTimeout(() => {
+      const el = makeScanCover(false);
+      document.body.appendChild(el);
+      runScan(el, 0, 1, () => {
         location.href = url.href;
-      }, TV_OFF_MS);
+      });
     });
   }
 
