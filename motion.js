@@ -54,30 +54,31 @@
     requestAnimationFrame(tick);
   }
 
-  /* ---- Page transition: the screen fades to black, then the next page fades in ---- */
+  /* ---- Page transition: the page turns off like an old TV (collapses to a line over black),
+         then the next page turns on from that line ---- */
   const WIPE_KEY = "page-wipe";
-  const BLACK_OUT_MS = 380; // fade to black, then we leave the page
-  const BLACK_IN_MS = 480; // new page fades in from black, then the cover is removed
-
-  function makeBlackout(mode) {
-    const cover = document.createElement("div");
-    cover.className = "page-blackout is-" + mode;
-    cover.setAttribute("aria-hidden", "true");
-    return cover;
-  }
+  const TV_OFF_MS = 560; // page collapses to a line, then we leave
+  const TV_ON_MS = 720; // new page opens from the line, then classes are removed
 
   function injectPageTransition() {
-    // If we came from a link click, the new page fades in from black.
+    // If we came from a link click, the new page turns on like a TV.
     let came = false;
     try {
       came = sessionStorage.getItem(WIPE_KEY) === "1";
       sessionStorage.removeItem(WIPE_KEY);
     } catch (err) {}
-    document.querySelectorAll(".page-blackout").forEach((el) => el.remove());
+    document.documentElement.classList.remove("tv-backdrop");
+    document.body.classList.remove("tv-off", "tv-on");
+    document.body.style.transformOrigin = "";
     if (reduceMotion || !came) return;
-    const cover = makeBlackout("in");
-    document.documentElement.appendChild(cover);
-    window.setTimeout(() => cover.remove(), BLACK_IN_MS + 60);
+    document.documentElement.classList.add("tv-backdrop");
+    document.body.style.transformOrigin = "50% " + (window.scrollY + window.innerHeight / 2) + "px";
+    document.body.classList.add("tv-on");
+    window.setTimeout(() => {
+      document.documentElement.classList.remove("tv-backdrop");
+      document.body.classList.remove("tv-on");
+      document.body.style.transformOrigin = "";
+    }, TV_ON_MS);
   }
 
   function initPageTransition() {
@@ -104,11 +105,12 @@
       try {
         sessionStorage.setItem(WIPE_KEY, "1");
       } catch (err) {}
-      const cover = makeBlackout("out");
-      document.documentElement.appendChild(cover);
+      document.documentElement.classList.add("tv-backdrop");
+      document.body.style.transformOrigin = "50% " + (window.scrollY + window.innerHeight / 2) + "px";
+      document.body.classList.add("tv-off");
       window.setTimeout(() => {
         location.href = url.href;
-      }, BLACK_OUT_MS - 30);
+      }, TV_OFF_MS);
     });
   }
 

@@ -295,46 +295,65 @@ button {
   }
 }
 
-/* ============= PAGE TRANSITION (fade to black, then fade in) ============= */
-.page-blackout {
-  position: fixed;
-  inset: 0;
-  z-index: 900;
+/* ============= PAGE TRANSITION (TV off / TV on over black) ============= */
+html.tv-backdrop {
   background: #000;
-  pointer-events: auto;
 }
 
-/* Leave: the old page fades to black */
-.page-blackout.is-out {
-  animation: page-blackout-in 0.38s ease-in forwards;
+body.tv-off,
+body.tv-on {
+  transform-origin: 50% 50%;
+  will-change: transform, filter;
+  backface-visibility: hidden;
 }
 
-/* Arrive: the new page fades in from black */
-.page-blackout.is-in {
-  animation: page-blackout-out 0.48s ease-out forwards;
+/* TV off: the page collapses to a thin line and goes dark */
+body.tv-off {
+  animation: tv-off 0.56s cubic-bezier(0.55, 0, 0.9, 0.45) forwards;
 }
 
-@keyframes page-blackout-in {
-  from {
-    opacity: 0;
+@keyframes tv-off {
+  0% {
+    transform: scaleY(1);
+    filter: brightness(1);
   }
-  to {
-    opacity: 1;
+  60% {
+    transform: scaleY(0.06);
+    filter: brightness(0.55);
+  }
+  100% {
+    transform: scaleY(0.002);
+    filter: brightness(0);
   }
 }
 
-@keyframes page-blackout-out {
-  from {
-    opacity: 1;
+/* TV on: the new page opens from a thin line back to full height */
+body.tv-on {
+  animation: tv-on 0.72s cubic-bezier(0.16, 0.84, 0.24, 1) both;
+}
+
+@keyframes tv-on {
+  0% {
+    transform: scaleY(0.002);
+    filter: brightness(0);
   }
-  to {
-    opacity: 0;
+  60% {
+    transform: scaleY(0.08);
+    filter: brightness(0.55);
+  }
+  100% {
+    transform: scaleY(1);
+    filter: brightness(1);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .page-blackout {
-    display: none;
+  html.tv-backdrop {
+    background: none;
+  }
+  body.tv-off,
+  body.tv-on {
+    animation: none;
   }
 }
 
