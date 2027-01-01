@@ -54,39 +54,30 @@
     requestAnimationFrame(tick);
   }
 
-  /* ---- Page transition: the page turns off like an old TV, then turns on again ---- */
+  /* ---- Page transition: the screen fades to black, then the next page fades in ---- */
   const WIPE_KEY = "page-wipe";
-  const TV_OFF_MS = 330; // screen squeezes to a dot, then we leave the page
-  const TV_ON_MS = 460; // new page opens from a line, then the beam is removed
+  const BLACK_OUT_MS = 380; // fade to black, then we leave the page
+  const BLACK_IN_MS = 480; // new page fades in from black, then the cover is removed
 
-  function makeBeam(mode) {
-    const beam = document.createElement("span");
-    beam.className = "tv-beam is-" + mode;
-    beam.setAttribute("aria-hidden", "true");
-    return beam;
+  function makeBlackout(mode) {
+    const cover = document.createElement("div");
+    cover.className = "page-blackout is-" + mode;
+    cover.setAttribute("aria-hidden", "true");
+    return cover;
   }
 
   function injectPageTransition() {
-    // If we came from a link click, the new page opens like a TV turning on.
+    // If we came from a link click, the new page fades in from black.
     let came = false;
     try {
       came = sessionStorage.getItem(WIPE_KEY) === "1";
       sessionStorage.removeItem(WIPE_KEY);
     } catch (err) {}
-    document.querySelectorAll(".page-glitch, .page-transition, .tv-beam").forEach((el) => el.remove());
-    document.documentElement.classList.add("page-fade");
+    document.querySelectorAll(".page-blackout").forEach((el) => el.remove());
     if (reduceMotion || !came) return;
-    document.body.classList.remove("tv-off");
-    // Squeeze and open about the center of the visible screen, not the whole page.
-    document.body.style.transformOrigin = "50% " + (window.scrollY + window.innerHeight / 2) + "px";
-    document.body.classList.add("tv-on");
-    const beam = makeBeam("on");
-    document.documentElement.appendChild(beam);
-    window.setTimeout(() => {
-      document.body.classList.remove("tv-on");
-      document.body.style.transformOrigin = "";
-      beam.remove();
-    }, TV_ON_MS);
+    const cover = makeBlackout("in");
+    document.documentElement.appendChild(cover);
+    window.setTimeout(() => cover.remove(), BLACK_IN_MS + 60);
   }
 
   function initPageTransition() {
@@ -113,14 +104,11 @@
       try {
         sessionStorage.setItem(WIPE_KEY, "1");
       } catch (err) {}
-      document.body.classList.remove("tv-on");
-      document.body.style.transformOrigin = "50% " + (window.scrollY + window.innerHeight / 2) + "px";
-      document.body.classList.add("tv-off");
-      const beam = makeBeam("off");
-      document.documentElement.appendChild(beam);
+      const cover = makeBlackout("out");
+      document.documentElement.appendChild(cover);
       window.setTimeout(() => {
         location.href = url.href;
-      }, TV_OFF_MS);
+      }, BLACK_OUT_MS - 30);
     });
   }
 
