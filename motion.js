@@ -54,102 +54,39 @@
     requestAnimationFrame(tick);
   }
 
-  /* ---- Page transition: a quick TV static glitch on link clicks ---- */
+  /* ---- Page transition: the page turns off like an old TV, then turns on again ---- */
   const WIPE_KEY = "page-wipe";
-  const GLITCH_OUT_MS = 230; // static on the old page before it leaves
-  const GLITCH_IN_MS = 220; // static on the new page before it clears
+  const TV_OFF_MS = 330; // screen squeezes to a dot, then we leave the page
+  const TV_ON_MS = 460; // new page opens from a line, then the beam is removed
 
-  // Small noise tiles (160px) that get tiled and stretched to fill the screen.
-  // Drawing from small tiles keeps the animation cheap (smooth on low-end tablets).
-  let glitchTiles = null;
-  function getGlitchTiles() {
-    if (glitchTiles) return glitchTiles;
-    glitchTiles = [];
-    const size = 160;
-    for (let f = 0; f < 4; f++) {
-      const c = document.createElement("canvas");
-      c.width = c.height = size;
-      const ctx = c.getContext("2d");
-      const img = ctx.createImageData(size, size);
-      for (let i = 0; i < img.data.length; i += 4) {
-        const v = (Math.random() * 255) | 0;
-        img.data[i] = v * 0.85; // slight cool green tint to match the site
-        img.data[i + 1] = v;
-        img.data[i + 2] = v * 0.9;
-        img.data[i + 3] = 255;
-      }
-      ctx.putImageData(img, 0, 0);
-      glitchTiles.push(c);
-    }
-    return glitchTiles;
-  }
-
-  function makeGlitchOverlay() {
-    const wrap = document.createElement("div");
-    wrap.className = "page-glitch";
-    wrap.setAttribute("aria-hidden", "true");
-    const cv = document.createElement("canvas");
-    wrap.appendChild(cv);
-    return wrap;
-  }
-
-  // Start drawing static frames. Returns a stop function.
-  function startGlitch(wrap) {
-    const canvas = wrap.querySelector("canvas");
-    const tiles = getGlitchTiles();
-    const w = (canvas.width = 360);
-    const h = (canvas.height = Math.max(200, Math.round((360 * window.innerHeight) / Math.max(1, window.innerWidth))));
-    const ctx = canvas.getContext("2d");
-    let timer = 0;
-    const frame = () => {
-      ctx.imageSmoothingEnabled = false;
-      // Fill the screen with one noise tile, tiled at a random offset.
-      const tile = tiles[(Math.random() * tiles.length) | 0];
-      const ox = (Math.random() * tile.width) | 0;
-      const oy = (Math.random() * tile.height) | 0;
-      for (let y = -oy; y < h; y += tile.height) {
-        for (let x = -ox; x < w; x += tile.width) ctx.drawImage(tile, x, y);
-      }
-      // Tear a few horizontal bands sideways, like a weak TV signal.
-      const bands = 2 + ((Math.random() * 3) | 0);
-      for (let b = 0; b < bands; b++) {
-        const by = (Math.random() * h) | 0;
-        const bh = Math.min(4 + ((Math.random() * 18) | 0), h - by);
-        if (bh < 1) continue;
-        const dx = ((Math.random() - 0.5) * w * 0.25) | 0;
-        const strip = ctx.getImageData(0, by, w, bh);
-        ctx.putImageData(strip, dx, by);
-      }
-      // Now and then add a thin green roll bar, matching the site accent.
-      if (Math.random() < 0.5) {
-        ctx.fillStyle = "rgba(0, 255, 153, 0.2)";
-        const gy = (Math.random() * h) | 0;
-        ctx.fillRect(0, gy, w, 2 + ((Math.random() * 6) | 0));
-      }
-      timer = window.setTimeout(frame, 45);
-    };
-    frame();
-    return () => window.clearTimeout(timer);
+  function makeBeam(mode) {
+    const beam = document.createElement("span");
+    beam.className = "tv-beam is-" + mode;
+    beam.setAttribute("aria-hidden", "true");
+    return beam;
   }
 
   function injectPageTransition() {
-    // If we came from a link click, show static on the new page, then clear it fast.
+    // If we came from a link click, the new page opens like a TV turning on.
     let came = false;
     try {
       came = sessionStorage.getItem(WIPE_KEY) === "1";
       sessionStorage.removeItem(WIPE_KEY);
     } catch (err) {}
-    document.querySelectorAll(".page-glitch, .page-transition").forEach((el) => el.remove());
+    document.querySelectorAll(".page-glitch, .page-transition, .tv-beam").forEach((el) => el.remove());
     document.documentElement.classList.add("page-fade");
     if (reduceMotion || !came) return;
-    const wrap = makeGlitchOverlay();
-    document.body.appendChild(wrap);
-    const stop = startGlitch(wrap);
-    window.setTimeout(() => wrap.classList.add("is-out"), GLITCH_IN_MS);
+    document.body.classList.remove("tv-off");
+    // Squeeze and open about the center of the visible screen, not the whole page.
+    document.body.style.transformOrigin = "50% " + (window.scrollY + window.innerHeight / 2) + "px";
+    document.body.classList.add("tv-on");
+    const beam = makeBeam("on");
+    document.documentElement.appendChild(beam);
     window.setTimeout(() => {
-      stop();
-      wrap.remove();
-    }, GLITCH_IN_MS + 180);
+      document.body.classList.remove("tv-on");
+      document.body.style.transformOrigin = "";
+      beam.remove();
+    }, TV_ON_MS);
   }
 
   function initPageTransition() {
@@ -176,13 +113,14 @@
       try {
         sessionStorage.setItem(WIPE_KEY, "1");
       } catch (err) {}
-      const wrap = makeGlitchOverlay();
-      document.body.appendChild(wrap);
-      const stop = startGlitch(wrap);
+      document.body.classList.remove("tv-on");
+      document.body.style.transformOrigin = "50% " + (window.scrollY + window.innerHeight / 2) + "px";
+      document.body.classList.add("tv-off");
+      const beam = makeBeam("off");
+      document.documentElement.appendChild(beam);
       window.setTimeout(() => {
-        stop();
         location.href = url.href;
-      }, GLITCH_OUT_MS);
+      }, TV_OFF_MS);
     });
   }
 
