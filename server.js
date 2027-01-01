@@ -1,8 +1,26 @@
 const express = require('express');
 const path = require('path');
+const ttsHandler = require('./api/tts');
 
 const app = express();
 const PORT = process.env.PORT || 8000;
+
+// JSON body for the read-aloud route
+app.use(express.json({ limit: '100kb' }));
+
+// Read-aloud proxy for the EPUB reader (Fish Audio key stays on the server)
+app.get('/api/tts', (req, res) => {
+  ttsHandler(req, res).catch((err) => {
+    console.error('[tts] route failed:', err);
+    res.status(500).json({ error: { code: 'server_error', message: 'Read aloud failed on the server.' } });
+  });
+});
+app.post('/api/tts', (req, res) => {
+  ttsHandler(req, res).catch((err) => {
+    console.error('[tts] route failed:', err);
+    res.status(500).json({ error: { code: 'server_error', message: 'Read aloud failed on the server.' } });
+  });
+});
 
 // Serve static files from the root directory
 app.use(express.static(path.join(__dirname)));

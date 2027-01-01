@@ -10,6 +10,18 @@
   ];
   const THEMES = ["cream", "sepia", "charcoal", "dark"];
   const SETTINGS_KEY = "iamjames:reader:settings";
+  const VOICE_KEY = "iamjames:reader:voice";
+  const TTS_ENDPOINT = "api/tts";
+  const TTS_VOICES = [
+    { id: "933563129e564b19a115bedd57b7406a", name: "Sarah" },
+    { id: "b347db033a6549378b48d00acb0d06cd", name: "Selene" },
+    { id: "e3cd384158934cc9a01029cd7d278634", name: "Laura" },
+    { id: "9a9cf47702da476aa4629e2506d4a857", name: "Hannah" },
+    { id: "536d3a5e000945adb7038665781a4aca", name: "Ethan" },
+    { id: "bf322df2096a46f18c579d0baa36f41d", name: "Adrian" },
+    { id: "59e9dc1cb20c452584788a2690c80970", name: "Alle" },
+    { id: "2fe8521d896046e1af2f7a9d738cd4e5", name: "Jon" }
+  ];
 
   let overlay = null;
   let els = {};
@@ -26,7 +38,22 @@
     pdf: false,
     pdfDoc: null,
     pdfTotal: 0,
-    pdfCurrent: 1
+    pdfCurrent: 1,
+    voiceId: TTS_VOICES[0].id
+  };
+
+  // Read-aloud state. Audio comes from Fish Audio through the server; if that is
+  // not set up (for example on GitHub Pages), the device voice reads instead.
+  const speak = {
+    active: false,
+    token: 0,
+    chunks: [],
+    paragraphs: [],
+    cache: new Map(),
+    urls: new Set(),
+    audio: null,
+    audioUrl: null,
+    browser: false
   };
 
   let pdfObserver = null;
@@ -41,6 +68,8 @@
       if (SIZES.includes(saved.fontSize)) state.fontSize = saved.fontSize;
       if (FONTS.some((f) => f.key === saved.fontFamily)) state.fontFamily = saved.fontFamily;
       if (THEMES.includes(saved.theme)) state.theme = saved.theme;
+      const voice = localStorage.getItem(VOICE_KEY);
+      if (voice && TTS_VOICES.some(function (v) { return v.id === voice; })) state.voiceId = voice;
     } catch (e) {}
   }
 
@@ -50,6 +79,7 @@
         SETTINGS_KEY,
         JSON.stringify({ fontSize: state.fontSize, fontFamily: state.fontFamily, theme: state.theme })
       );
+      localStorage.setItem(VOICE_KEY, state.voiceId);
     } catch (e) {}
   }
 
@@ -214,6 +244,10 @@
               '<button type="button" id="brSizeUp" aria-label="Larger text">A+</button>' +
             '</div>' +
             '<div class="br-theme-row" id="brThemes"></div>' +
+            '<div class="br-voice-row" id="brVoiceRow">' +
+              '<label class="br-section-label" for="brVoice">Read aloud voice</label>' +
+              '<select id="brVoice" class="br-voice" aria-label="Read aloud voice"></select>' +
+            '</div>' +
           '</div>' +
         '</aside>' +
         '<section class="br-main">' +
@@ -229,7 +263,10 @@
           '<div class="br-body" id="brBody"></div>' +
           '<footer class="br-foot" id="brFoot">' +
             '<button type="button" id="brPrev">← Previous</button>' +
-            '<span id="brProgress"></span>' +
+            '<span class="br-foot-mid">' +
+              '<span id="brProgress"></span>' +
+              '<button type="button" id="brSpeak" aria-pressed="false" title="Read this chapter aloud">▶ Read aloud</button>' +
+            '</span>' +
             '<button type="button" id="brNext">Next →</button>' +
           '</footer>' +
         '</section>' +
@@ -260,6 +297,9 @@
       progress: overlay.querySelector("#brProgress"),
       prev: overlay.querySelector("#brPrev"),
       next: overlay.querySelector("#brNext"),
+      speak: overlay.querySelector("#brSpeak"),
+      voice: overlay.querySelector("#brVoice"),
+      voiceRow: overlay.querySelector("#brVoiceRow"),
       full: overlay.querySelector("#brFull"),
       file: overlay.querySelector("#brFile")
     };
@@ -284,6 +324,18 @@
     els.prev.addEventListener("click", function () { goTo(state.index - 1); });
     els.next.addEventListener("click", function () { goTo(state.index + 1); });
     els.full.addEventListener("click", toggleFullscreen);
+    els.speak.addEventListener("click", function () {
+      if (speak.active) stopSpeaking();
+      else startSpeaking();
+    });
+    els.voice.addEventListener("change", function () {
+      state.voiceId = els.voice.value;
+      saveSettings();
+      if (speak.active) {
+        stopSpeaking();
+        startSpeaking();
+      }
+    });
     overlay.querySelector("#brSizeDown").addEventListener("click", function () {
       const i = SIZES.indexOf(state.fontSize);
       if (i > 0) { state.fontSize = SIZES[i - 1]; saveSettings(); render(); }
@@ -341,6 +393,7 @@
 
   function goTo(index) {
     if (index < 0 || index >= state.chapters.length) return;
+    if (speak.active) stopSpeaking();
     if (state.pdf) {
       state.index = index;
       savePosition();
@@ -524,6 +577,7 @@
 
   function render() {
     if (!overlay) return;
+    if (speak.active) stopSpeaking();
     const modal = els.modal;
     const isPdf = state.pdf;
     modal.setAttribute("data-theme", state.theme);
@@ -577,9 +631,16 @@
     els.upload.hidden = isPdf;
     els.fonts.hidden = isPdf;
     els.sizeRow.hidden = isPdf;
+    els.voiceRow.hidden = isPdf;
+    els.speak.hidden = isPdf;
     els.chaptersWrap.hidden = false;
     els.controls.hidden = false;
     els.foot.hidden = false;
+    els.voice.innerHTML = TTS_VOICES.map(function (v) {
+      return '<option value="' + v.id + '">' + esc(v.name) + "</option>";
+    }).join("");
+    els.voice.value = state.voiceId;
+    updateSpeakButton();
 
     if (state.loading) {
       els.chapters.innerHTML = "";
@@ -638,8 +699,227 @@
       '<article class="br-article">' +
         '<p class="br-chapter-eyebrow">Chapter ' + (state.index + 1) + "</p>" +
         '<h3 class="br-chapter-heading">' + esc(chapter.title) + "</h3>" +
-        chapter.content.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") +
+        chapter.content.map(function (p, i) { return '<p data-p="' + i + '">' + esc(p) + "</p>"; }).join("") +
       "</article>";
+  }
+
+  /* ---- Read aloud: Fish Audio with a device voice fallback ---- */
+  function updateSpeakButton() {
+    if (!els.speak) return;
+    els.speak.textContent = speak.active ? "■ Stop" : "▶ Read aloud";
+    els.speak.classList.toggle("is-playing", speak.active);
+    els.speak.setAttribute("aria-pressed", speak.active ? "true" : "false");
+    if (!speak.active) els.speak.title = "Read this chapter aloud";
+  }
+
+  function clearHighlights() {
+    if (!els.body) return;
+    els.body.querySelectorAll("p.is-speaking").forEach(function (el) { el.classList.remove("is-speaking"); });
+  }
+
+  function highlightParagraph(index) {
+    if (!els.body) return;
+    const prev = els.body.querySelector("p.is-speaking");
+    const el = els.body.querySelector('p[data-p="' + index + '"]');
+    if (prev === el) return;
+    if (prev) prev.classList.remove("is-speaking");
+    if (!el) return;
+    el.classList.add("is-speaking");
+    if (el.scrollIntoView) {
+      try { el.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { el.scrollIntoView(); }
+    }
+  }
+
+  function stopAudio() {
+    if (speak.audio) {
+      try {
+        speak.audio.onended = speak.audio.ontimeupdate = speak.audio.onerror = null;
+        speak.audio.pause();
+      } catch (e) {}
+      speak.audio = null;
+    }
+    if (speak.audioUrl) {
+      speak.urls.delete(speak.audioUrl);
+      try { URL.revokeObjectURL(speak.audioUrl); } catch (e) {}
+      speak.audioUrl = null;
+    }
+  }
+
+  function stopSpeaking() {
+    speak.token++;
+    speak.active = false;
+    speak.browser = false;
+    stopAudio();
+    speak.cache.clear();
+    speak.urls.forEach(function (u) { try { URL.revokeObjectURL(u); } catch (e) {} });
+    speak.urls.clear();
+    if (window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    clearHighlights();
+    updateSpeakButton();
+  }
+
+  // Split paragraphs into short text chunks for Fish Audio.
+  function buildSpeechChunks(paragraphs) {
+    const LIMIT = 1500;
+    const chunks = [];
+    let cur = { text: "", paras: [] };
+    function flush() {
+      if (cur.text) { chunks.push(cur); cur = { text: "", paras: [] }; }
+    }
+    paragraphs.forEach(function (p, i) {
+      const text = String(p || "").replace(/\s+/g, " ").trim();
+      let rest = text;
+      while (rest) {
+        let piece = rest;
+        if (piece.length > LIMIT) {
+          const cut = piece.slice(0, LIMIT);
+          const ends = [cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "), cut.lastIndexOf(", ")];
+          const at = Math.max.apply(null, ends);
+          if (at > LIMIT * 0.5) piece = piece.slice(0, at + 1);
+          else {
+            const sp = cut.lastIndexOf(" ");
+            piece = sp > 0 ? piece.slice(0, sp) : cut;
+          }
+        }
+        rest = rest.slice(piece.length).trim();
+        if (cur.text && cur.text.length + 1 + piece.length > LIMIT) flush();
+        const sep = cur.text ? 1 : 0;
+        const start = cur.text.length + sep;
+        cur.text = sep ? cur.text + " " + piece : piece;
+        const end = start + piece.length;
+        const last = cur.paras[cur.paras.length - 1];
+        if (last && last.i === i && last.end + 1 === start) last.end = end;
+        else cur.paras.push({ i: i, start: start, end: end });
+      }
+    });
+    flush();
+    return chunks;
+  }
+
+  async function requestSpeech(text) {
+    const res = await fetch(TTS_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "audio/mpeg" },
+      body: JSON.stringify({ text: text, voiceId: state.voiceId })
+    });
+    const type = (res.headers.get("content-type") || "").toLowerCase();
+    if (!res.ok || type.indexOf("audio/") !== 0) {
+      const err = new Error("Fish Audio is not available here.");
+      err.status = res.status;
+      throw err;
+    }
+    return res.blob();
+  }
+
+  function chunkUrl(token, index) {
+    if (!speak.cache.has(index)) {
+      const p = requestSpeech(speak.chunks[index].text).then(function (blob) {
+        if (token !== speak.token) throw new Error("stopped");
+        const url = URL.createObjectURL(blob);
+        speak.urls.add(url);
+        return url;
+      });
+      p.catch(function () {});
+      speak.cache.set(index, p);
+    }
+    return speak.cache.get(index);
+  }
+
+  function prefetchChunk(token, index) {
+    if (index >= speak.chunks.length || speak.cache.has(index)) return;
+    chunkUrl(token, index).catch(function () {});
+  }
+
+  function startBrowserSpeech(token) {
+    if (!("speechSynthesis" in window)) { stopSpeaking(); return; }
+    speak.browser = true;
+    if (els.speak) els.speak.title = "Fish Audio is not set up here, so the device voice is reading.";
+    const paras = speak.paragraphs || [];
+    let i = 0;
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    const next = function () {
+      if (token !== speak.token || !speak.active) return;
+      if (i >= paras.length) { stopSpeaking(); return; }
+      highlightParagraph(i);
+      const u = new SpeechSynthesisUtterance(paras[i]);
+      u.lang = "en-US";
+      u.rate = 0.95;
+      u.onend = function () { i++; next(); };
+      u.onerror = function () { if (token === speak.token) stopSpeaking(); };
+      try { window.speechSynthesis.speak(u); } catch (e) { stopSpeaking(); }
+    };
+    next();
+  }
+
+  async function playChunk(token, index) {
+    if (token !== speak.token || !speak.active) return;
+    const chunk = speak.chunks[index];
+    if (!chunk) { stopSpeaking(); return; }
+    prefetchChunk(token, index + 1);
+    let url;
+    try {
+      url = await chunkUrl(token, index);
+    } catch (err) {
+      if (token !== speak.token || !speak.active) return;
+      // Fish Audio is not set up or failed: use the device voice for this chapter.
+      startBrowserSpeech(token);
+      return;
+    }
+    if (token !== speak.token || !speak.active) return;
+    const audio = new Audio(url);
+    speak.audio = audio;
+    speak.audioUrl = url;
+    if (chunk.paras[0]) highlightParagraph(chunk.paras[0].i);
+    audio.ontimeupdate = function () {
+      if (speak.audio !== audio) return;
+      const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+      if (!dur) return;
+      const pos = (audio.currentTime / dur) * chunk.text.length;
+      let para = chunk.paras[0];
+      for (let k = 0; k < chunk.paras.length; k++) {
+        if (pos >= chunk.paras[k].start) para = chunk.paras[k];
+      }
+      if (para) highlightParagraph(para.i);
+    };
+    audio.onended = function () {
+      if (speak.audio !== audio) return;
+      speak.audio = null;
+      speak.audioUrl = null;
+      speak.urls.delete(url);
+      try { URL.revokeObjectURL(url); } catch (e) {}
+      playChunk(token, index + 1);
+    };
+    audio.onerror = function () {
+      if (speak.audio !== audio || token !== speak.token) return;
+      stopAudio();
+      startBrowserSpeech(token);
+    };
+    try {
+      await audio.play();
+    } catch (err) {
+      if (speak.audio !== audio || token !== speak.token) return;
+      stopAudio();
+      startBrowserSpeech(token);
+    }
+  }
+
+  function startSpeaking() {
+    if (state.pdf) return;
+    const chapter = state.chapters[state.index];
+    const paragraphs = (chapter && chapter.content) || [];
+    if (!paragraphs.length) return;
+    stopSpeaking();
+    speak.token++;
+    const token = speak.token;
+    speak.active = true;
+    speak.browser = false;
+    speak.paragraphs = paragraphs;
+    speak.chunks = buildSpeechChunks(paragraphs);
+    speak.cache = new Map();
+    updateSpeakButton();
+    playChunk(token, 0);
   }
 
   function renderPdfSideList() {
@@ -730,6 +1010,7 @@
   function close() {
     if (!overlay || !overlay.classList.contains("is-open")) return;
     if (document.fullscreenElement) exitFullscreen();
+    if (speak.active) stopSpeaking();
     cleanupPdf();
     overlay.classList.remove("is-open");
     document.documentElement.classList.remove("br-locked");

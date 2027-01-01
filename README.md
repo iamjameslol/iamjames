@@ -164,3 +164,17 @@ Edit CSS variables in [`styles.css`](styles.css):
 ---
 
 **💡 Tip:** This site works by simply opening `index.html` in any modern browser. No server, no build process, no complications!
+
+## Read aloud (Fish Audio)
+
+The EPUB reader has a **Read aloud** button. It sends chapter text to `/api/tts`,
+which asks Fish Audio for speech with the free `s3-pro-free` model. The API key
+stays on the server.
+
+- Local: run with `FISH_AUDIO_API_KEY=your_key npm start`.
+- Vercel: add `FISH_AUDIO_API_KEY` in the project settings, then redeploy.
+  `api/tts.js` is the server function.
+- GitHub Pages has no server, so the reader falls back to the device voice.
+
+Optional env vars: `FISH_AUDIO_MODEL` (default `s3-pro-free`) and
+`FISH_AUDIO_DEFAULT_VOICE_ID`.

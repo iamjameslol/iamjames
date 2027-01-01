@@ -3779,6 +3779,21 @@ html.br-locked, html.br-locked body { overflow: hidden; }
 .br-theme-charcoal { background: #17191c; }
 .br-theme-dark { background: #0a0b0f; }
 
+.br-voice-row { display: flex; flex-direction: column; gap: 5px; }
+.br-voice {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--br-line);
+  background: var(--br-btn);
+  color: var(--br-fg);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.br-voice:focus-visible { outline: 2px solid var(--br-accent); outline-offset: 1px; }
+
 .br-main {
   flex: 1;
   min-width: 0;
@@ -3900,6 +3915,12 @@ html.br-locked, html.br-locked body { overflow: hidden; }
   text-align: justify;
   hyphens: auto;
 }
+.br-article p.is-speaking {
+  background: var(--br-accent-soft);
+  border-radius: 3px;
+  box-shadow: 0 0 0 8px var(--br-accent-soft);
+  transition: background 0.2s ease;
+}
 .br-article p.br-chapter-eyebrow { text-align: center; font-family: "JetBrains Mono", monospace; font-size: 10px; line-height: 1.4; }
 .br-article .br-chapter-heading + p::first-letter {
   float: left;
@@ -3949,6 +3970,10 @@ html.br-locked, html.br-locked body { overflow: hidden; }
 }
 .br-foot button:hover:not(:disabled) { border-color: var(--br-accent); background: var(--br-accent); color: #fff; }
 .br-foot button:disabled { opacity: 0.32; cursor: default; }
+.br-foot-mid { display: flex; align-items: center; gap: 12px; }
+.br-foot button.is-playing { border-color: var(--br-accent); background: var(--br-accent); color: #fff; }
+.br-modal[data-theme="charcoal"] .br-foot button.is-playing,
+.br-modal[data-theme="dark"] .br-foot button.is-playing { color: #06130d; }
 
 .br-state {
   display: flex;
@@ -3998,7 +4023,9 @@ html.br-locked, html.br-locked body { overflow: hidden; }
   .br-head .br-icon-btn { display: none; }
   .br-body { padding: 24px 20px; }
   .br-chapter-heading { margin-bottom: 22px; }
-  .br-foot { padding: 10px 16px; }
+  .br-foot { padding: 10px 16px; gap: 8px; }
+  .br-foot-mid { gap: 8px; }
+  .br-foot #brProgress { display: none; }
   .br-article p { font-size: 17px; text-align: left; }
   .br-head #brClose { display: none; }
 }
