@@ -177,6 +177,8 @@ and Arcas (male). The API key stays on the server.
 - GitHub Pages has no server, so the reader falls back to the device voice.
 
 Deepgram Aura-2 costs $30 per 1 million characters, after the $200 free credit.
+The server requests raw audio and wraps it as WAV so it can boost the quiet Arcas
+voice by 6 dB (see `VOICE_GAIN` in `tts-core.js`).
 
 Optional env vars: `DEEPGRAM_MODEL` / `DEEPGRAM_DEFAULT_VOICE` (default `aura-2-thalia-en`).
 Only `aura-2-thalia-en` and `aura-2-arcas-en` are allowed.

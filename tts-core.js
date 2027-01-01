@@ -164,6 +164,50 @@ async function fetchAudio(url, options, timeoutMs, name) {
   }
 }
 
+/** Deepgram sample rate for the WAV answer. */
+const SAMPLE_RATE = 24000;
+
+/** Volume boost per voice. Arcas is about 5 dB quieter than Thalia, so it gets 6 dB. */
+const VOICE_GAIN = { "aura-2-arcas-en": 2.0 };
+
+/** Add gain to 16-bit mono PCM and keep it from clipping. */
+function amplifyPcm(pcm, gain) {
+  if (!gain || gain === 1) return pcm;
+  const copy = Buffer.from(pcm);
+  let peak = 0;
+  for (let i = 0; i + 1 < copy.length; i += 2) {
+    const v = Math.abs(copy.readInt16LE(i));
+    if (v > peak) peak = v;
+  }
+  const safe = peak > 0 ? Math.min(gain, (0.98 * 32767) / peak) : gain;
+  for (let i = 0; i + 1 < copy.length; i += 2) {
+    let v = Math.round(copy.readInt16LE(i) * safe);
+    if (v > 32767) v = 32767;
+    else if (v < -32768) v = -32768;
+    copy.writeInt16LE(v, i);
+  }
+  return copy;
+}
+
+/** Wrap raw 16-bit mono PCM in a WAV file so any browser can play it. */
+function buildWav(pcm, sampleRate) {
+  const header = Buffer.alloc(44);
+  header.write("RIFF", 0);
+  header.writeUInt32LE(36 + pcm.length, 4);
+  header.write("WAVE", 8);
+  header.write("fmt ", 12);
+  header.writeUInt32LE(16, 16);
+  header.writeUInt16LE(1, 20);
+  header.writeUInt16LE(1, 22);
+  header.writeUInt32LE(sampleRate, 24);
+  header.writeUInt32LE(sampleRate * 2, 28);
+  header.writeUInt16LE(2, 32);
+  header.writeUInt16LE(16, 34);
+  header.write("data", 36);
+  header.writeUInt32LE(pcm.length, 40);
+  return Buffer.concat([header, pcm]);
+}
+
 async function synthesizeDeepgram(text, voiceId) {
   const key = deepgramKey();
   if (!key) {
@@ -172,7 +216,9 @@ async function synthesizeDeepgram(text, voiceId) {
   const spoken = cleanTextForSpeech(text);
   if (!spoken) return fail(400, "nothing_to_speak", "There is no text to read.");
   const model = resolveVoiceId(voiceId);
-  const url = baseUrl() + "/v1/speak?model=" + encodeURIComponent(model);
+  // Raw 16-bit mono PCM lets the server raise the volume of quiet voices.
+  const url = baseUrl() + "/v1/speak?model=" + encodeURIComponent(model) +
+    "&encoding=linear16&sample_rate=" + SAMPLE_RATE + "&container=none";
   const result = await fetchAudio(
     url,
     {
@@ -180,7 +226,7 @@ async function synthesizeDeepgram(text, voiceId) {
       headers: {
         Authorization: "Token " + key,
         "Content-Type": "application/json",
-        Accept: "audio/mpeg"
+        Accept: "audio/wav"
       },
       body: JSON.stringify({ text: spoken })
     },
@@ -188,7 +234,8 @@ async function synthesizeDeepgram(text, voiceId) {
     "Deepgram"
   );
   if (!result.ok) return result.response;
-  return { ok: true, audio: result.audio, contentType: result.contentType, voiceId: model };
+  const boosted = amplifyPcm(result.audio, VOICE_GAIN[model] || 1);
+  return { ok: true, audio: buildWav(boosted, SAMPLE_RATE), contentType: "audio/wav", voiceId: model };
 }
 
 async function synthesizeFish(text, voiceId) {
