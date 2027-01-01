@@ -1,6 +1,29 @@
 const express = require('express');
+const fs = require('fs');
 const path = require('path');
+
+// Load local settings from .env (for example FISH_AUDIO_API_KEY) before anything reads them.
+// Real environment variables (like Vercel project settings) win over the file.
+function loadEnvFile() {
+  const file = path.join(__dirname, '.env');
+  if (!fs.existsSync(file)) return;
+  fs.readFileSync(file, 'utf8').split(/\r?\n/).forEach((line) => {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) return;
+    const eq = trimmed.indexOf('=');
+    if (eq < 1) return;
+    const key = trimmed.slice(0, eq).trim();
+    let value = trimmed.slice(eq + 1).trim();
+    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+      value = value.slice(1, -1);
+    }
+    if (key && process.env[key] === undefined) process.env[key] = value;
+  });
+}
+loadEnvFile();
+
 const ttsHandler = require('./api/tts');
+const tts = require('./tts-core');
 
 const app = express();
 const PORT = process.env.PORT || 8000;
@@ -41,5 +64,10 @@ app.listen(PORT, '0.0.0.0', () => {
   console.log(`   - http://localhost:${PORT}/thumbnails/post.jpg`);
   console.log(`   - http://localhost:${PORT}/videos/post.mp4`);
   console.log(`💡 Open the URL in your browser to view your portfolio`);
-  console.log(`✨ No build process - Pure HTML, CSS & JavaScript!\n`);
+  console.log(`✨ No build process - Pure HTML, CSS & JavaScript!`);
+  console.log(
+    tts.isConfigured()
+      ? '🔊 Read aloud: ' + tts.provider() + ' key found. The reader can speak.'
+      : '🔇 Read aloud: no voice key. Paste DEEPGRAM_API_KEY (or FISH_AUDIO_API_KEY) in the .env file to turn it on.\n'
+  );
 });

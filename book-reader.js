@@ -12,16 +12,18 @@
   const SETTINGS_KEY = "iamjames:reader:settings";
   const VOICE_KEY = "iamjames:reader:voice";
   const TTS_ENDPOINT = "api/tts";
-  const TTS_VOICES = [
-    { id: "933563129e564b19a115bedd57b7406a", name: "Sarah" },
-    { id: "b347db033a6549378b48d00acb0d06cd", name: "Selene" },
-    { id: "e3cd384158934cc9a01029cd7d278634", name: "Laura" },
-    { id: "9a9cf47702da476aa4629e2506d4a857", name: "Hannah" },
-    { id: "536d3a5e000945adb7038665781a4aca", name: "Ethan" },
-    { id: "bf322df2096a46f18c579d0baa36f41d", name: "Adrian" },
-    { id: "59e9dc1cb20c452584788a2690c80970", name: "Alle" },
-    { id: "2fe8521d896046e1af2f7a9d738cd4e5", name: "Jon" }
+  // Deepgram Aura-2 voices. GET api/tts can replace this list when another service is set up.
+  let TTS_VOICES = [
+    { id: "aura-2-thalia-en", name: "Thalia" },
+    { id: "aura-2-helena-en", name: "Helena" },
+    { id: "aura-2-andromeda-en", name: "Andromeda" },
+    { id: "aura-2-asteria-en", name: "Asteria" },
+    { id: "aura-2-athena-en", name: "Athena" },
+    { id: "aura-2-apollo-en", name: "Apollo" },
+    { id: "aura-2-arcas-en", name: "Arcas" },
+    { id: "aura-2-orion-en", name: "Orion" }
   ];
+  let voiceCatalogLoaded = false;
 
   let overlay = null;
   let els = {};
@@ -46,15 +48,18 @@
   // not set up (for example on GitHub Pages), the device voice reads instead.
   const speak = {
     active: false,
+    loading: false,
     token: 0,
     chunks: [],
     paragraphs: [],
     cache: new Map(),
     urls: new Set(),
-    audio: null,
+    player: null,
     audioUrl: null,
     browser: false
   };
+  // Silent sound used to unlock one audio element during the click.
+  const SILENT_WAV = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
 
   let pdfObserver = null;
   let pdfRendered = new Set();
@@ -352,6 +357,8 @@
       e.target.value = "";
     });
 
+    loadVoiceCatalog();
+
     els.body.addEventListener("scroll", function () {
       if (!state.pdf || !state.pdfDoc) return;
       if (pdfScrollRaf) return;
@@ -360,6 +367,30 @@
         updatePdfCurrentFromScroll();
       });
     });
+  }
+
+  // Ask the server which voices it can use (Deepgram, or Fish Audio).
+  function loadVoiceCatalog() {
+    if (voiceCatalogLoaded) return;
+    voiceCatalogLoaded = true;
+    fetch(TTS_ENDPOINT, { headers: { Accept: "application/json" } })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (cfg) {
+        if (!cfg || !Array.isArray(cfg.voices) || !cfg.voices.length) return;
+        TTS_VOICES = cfg.voices;
+        let saved = "";
+        try { saved = localStorage.getItem(VOICE_KEY) || ""; } catch (e) {}
+        state.voiceId = TTS_VOICES.some(function (v) { return v.id === saved; })
+          ? saved
+          : (cfg.defaultVoiceId || TTS_VOICES[0].id);
+        if (els.voice) {
+          els.voice.innerHTML = TTS_VOICES.map(function (v) {
+            return '<option value="' + v.id + '">' + esc(v.name) + "</option>";
+          }).join("");
+          els.voice.value = state.voiceId;
+        }
+      })
+      .catch(function () {});
   }
 
   function toggleFullscreen() {
@@ -706,10 +737,18 @@
   /* ---- Read aloud: Fish Audio with a device voice fallback ---- */
   function updateSpeakButton() {
     if (!els.speak) return;
-    els.speak.textContent = speak.active ? "■ Stop" : "▶ Read aloud";
+    if (!speak.active) {
+      els.speak.textContent = "▶ Read aloud";
+      els.speak.title = "Read this chapter aloud";
+    } else if (speak.loading) {
+      els.speak.textContent = "◌ Loading…";
+      els.speak.title = "The server is making the voice.";
+    } else {
+      els.speak.textContent = "■ Stop";
+      els.speak.title = "Stop reading";
+    }
     els.speak.classList.toggle("is-playing", speak.active);
     els.speak.setAttribute("aria-pressed", speak.active ? "true" : "false");
-    if (!speak.active) els.speak.title = "Read this chapter aloud";
   }
 
   function clearHighlights() {
@@ -731,23 +770,26 @@
   }
 
   function stopAudio() {
-    if (speak.audio) {
-      try {
-        speak.audio.onended = speak.audio.ontimeupdate = speak.audio.onerror = null;
-        speak.audio.pause();
-      } catch (e) {}
-      speak.audio = null;
-    }
     if (speak.audioUrl) {
       speak.urls.delete(speak.audioUrl);
       try { URL.revokeObjectURL(speak.audioUrl); } catch (e) {}
       speak.audioUrl = null;
+    }
+    if (speak.player) {
+      try {
+        speak.player.onended = speak.player.ontimeupdate = speak.player.onerror = null;
+        speak.player.pause();
+        speak.player.removeAttribute("src");
+        speak.player.load();
+      } catch (e) {}
+      speak.player = null;
     }
   }
 
   function stopSpeaking() {
     speak.token++;
     speak.active = false;
+    speak.loading = false;
     speak.browser = false;
     stopAudio();
     speak.cache.clear();
@@ -760,9 +802,11 @@
     updateSpeakButton();
   }
 
-  // Split paragraphs into short text chunks for Fish Audio.
+  // Split paragraphs into text chunks for the voice service. Deepgram answers a
+  // 900-character chunk in about 1 second, and the next chunk is fetched while
+  // the current one plays.
   function buildSpeechChunks(paragraphs) {
-    const LIMIT = 1500;
+    const LIMIT = 900;
     const chunks = [];
     let cur = { text: "", paras: [] };
     function flush() {
@@ -835,6 +879,14 @@
   function startBrowserSpeech(token) {
     if (!("speechSynthesis" in window)) { stopSpeaking(); return; }
     speak.browser = true;
+    speak.loading = false;
+    if (speak.player) {
+      try {
+        speak.player.onended = speak.player.ontimeupdate = speak.player.onerror = null;
+        speak.player.pause();
+      } catch (e) {}
+    }
+    updateSpeakButton();
     if (els.speak) els.speak.title = "Fish Audio is not set up here, so the device voice is reading.";
     const paras = speak.paragraphs || [];
     let i = 0;
@@ -858,6 +910,7 @@
     const chunk = speak.chunks[index];
     if (!chunk) { stopSpeaking(); return; }
     prefetchChunk(token, index + 1);
+    if (chunk.paras[0]) highlightParagraph(chunk.paras[0].i);
     let url;
     try {
       url = await chunkUrl(token, index);
@@ -868,12 +921,12 @@
       return;
     }
     if (token !== speak.token || !speak.active) return;
-    const audio = new Audio(url);
-    speak.audio = audio;
+    const audio = speak.player;
+    if (!audio) return;
     speak.audioUrl = url;
-    if (chunk.paras[0]) highlightParagraph(chunk.paras[0].i);
+    audio.src = url;
     audio.ontimeupdate = function () {
-      if (speak.audio !== audio) return;
+      if (speak.player !== audio) return;
       const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
       if (!dur) return;
       const pos = (audio.currentTime / dur) * chunk.text.length;
@@ -884,23 +937,27 @@
       if (para) highlightParagraph(para.i);
     };
     audio.onended = function () {
-      if (speak.audio !== audio) return;
-      speak.audio = null;
-      speak.audioUrl = null;
-      speak.urls.delete(url);
-      try { URL.revokeObjectURL(url); } catch (e) {}
+      if (speak.player !== audio) return;
+      if (speak.audioUrl === url) {
+        speak.audioUrl = null;
+        speak.urls.delete(url);
+        try { URL.revokeObjectURL(url); } catch (e) {}
+      }
       playChunk(token, index + 1);
     };
     audio.onerror = function () {
-      if (speak.audio !== audio || token !== speak.token) return;
-      stopAudio();
+      if (speak.player !== audio || token !== speak.token) return;
       startBrowserSpeech(token);
     };
     try {
       await audio.play();
+      if (token !== speak.token || !speak.active) return;
+      if (speak.loading) {
+        speak.loading = false;
+        updateSpeakButton();
+      }
     } catch (err) {
-      if (speak.audio !== audio || token !== speak.token) return;
-      stopAudio();
+      if (speak.player !== audio || token !== speak.token) return;
       startBrowserSpeech(token);
     }
   }
@@ -911,13 +968,23 @@
     const paragraphs = (chapter && chapter.content) || [];
     if (!paragraphs.length) return;
     stopSpeaking();
-    speak.token++;
-    const token = speak.token;
+    const token = ++speak.token;
     speak.active = true;
+    speak.loading = true;
     speak.browser = false;
     speak.paragraphs = paragraphs;
     speak.chunks = buildSpeechChunks(paragraphs);
     speak.cache = new Map();
+    // Make one audio element during the click so the browser lets it play later,
+    // even when Fish Audio takes a while to answer.
+    const player = new Audio();
+    player.preload = "auto";
+    speak.player = player;
+    try {
+      player.src = SILENT_WAV;
+      const started = player.play();
+      if (started && started.catch) started.catch(function () {});
+    } catch (e) {}
     updateSpeakButton();
     playChunk(token, 0);
   }

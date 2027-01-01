@@ -7,8 +7,9 @@ module.exports = async function handler(req, res) {
   if (req.method === "GET") {
     res.status(200).json({
       configured: tts.isConfigured(),
+      provider: tts.provider(),
       model: tts.modelId(),
-      voices: tts.VOICES,
+      voices: tts.voices(),
       defaultVoiceId: tts.defaultVoiceId()
     });
     return;
