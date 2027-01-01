@@ -116,6 +116,7 @@
     const clear = () => {
       document.querySelectorAll(".page-scan").forEach((el) => el.remove());
       document.documentElement.classList.remove("page-arrive");
+      document.documentElement.style.background = "";
     };
     if (reduceMotion || !came) {
       clear();
@@ -142,6 +143,7 @@
       leaving = false;
       document.querySelectorAll(".page-scan").forEach((el) => el.remove());
       document.documentElement.classList.remove("page-arrive");
+      document.documentElement.style.background = "";
     });
     document.addEventListener("click", (e) => {
       if (leaving || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

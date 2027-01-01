@@ -809,5 +809,72 @@ window.PLAYLIST = [
         [45, 49, 52]  // A
       ]
     }
+  },
+  {
+    id: "user-coast-road",
+    coverUrl: "/albumicon/coastroad.jpg",
+    title: "Coast Road",
+    artist: "James Brentlinger",
+    album: "Self-Released",
+    duration: 308,
+    audioUrl: "/music/Coast Road.mp3",
+    lyrics: [
+      { time: 0.1, text: "[surf guitar intro]" },
+      { time: 26.92, text: "Seatbelt clicked across your wool sweater" },
+      { time: 30.42, text: "Said the coastal air would make things better" },
+      { time: 35.42, text: "Window's rolled down just an inch or two" },
+      { time: 39.06, text: "To let the salty fog wash over you" },
+      { time: 44.28, text: "You're staring straight at the dashboard line" },
+      { time: 48.54, text: "Haven't said a word since highway nine" },
+      { time: 53.1, text: "I keep talking just to fill the space" },
+      { time: 56.76, text: "While the twilight settles on your face" },
+      { time: 63.1, text: "You always wanted to see the blue" },
+      { time: 71.54, text: "Told me one day we'd make it through" },
+      { time: 78.58, text: "Now the yellow lines are starting to bend" },
+      { time: 83.36, text: "And I can't tell where the road will end" },
+      { time: 87.1, text: "We're on the coast road, chasing the sun" },
+      { time: 91.06, text: "Trying to outrun what's already done" },
+      { time: 95.86, text: "You got your wish, babe, the tide's in sight" },
+      { time: 100.26, text: "Underneath the cold Pacific light" },
+      { time: 104.02, text: "The waves keep crashing, the shadows grow" },
+      { time: 112.3, text: "I don't know who's driving anymore" },
+      { time: 119.5, text: "[instrumental break]" },
+      { time: 132.5, text: "Your hand's gone cold beneath my thumb" },
+      { time: 136.62, text: "Fingers heavy and my own mind numb" },
+      { time: 141.04, text: "Radio's humming static through the wire" },
+      { time: 145.38, text: "Singing songs about a drowned-out fire" },
+      { time: 149.54, text: "I swore I heard you ask for the time" },
+      { time: 153.94, text: "Or maybe that was just in my mind" },
+      { time: 158.36, text: "The cliffs are talking to the ocean floor" },
+      { time: 162.18, text: "And I can't feel the pedal anymore" },
+      { time: 165.94, text: "We're on the coast road, chasing the sun" },
+      { time: 169.74, text: "Trying to outrun what's already done" },
+      { time: 174.8, text: "You got your wish, babe, the tide's in sight" },
+      { time: 179.1, text: "Underneath the cold Pacific light" },
+      { time: 182.98, text: "The waves keep crashing, the shadows grow" },
+      { time: 191.2, text: "I don't know who's driving anymore" },
+      { time: 201.36, text: "Is the sky bleeding red or is it in my head?" },
+      { time: 206.2, text: "Did you hear the things I never said?" },
+      { time: 210.04, text: "Just a couple more miles to the sandy shore" },
+      { time: 214.2, text: "Then we won't have to run no more" },
+      { time: 218.32, text: "No more running... no more pain..." },
+      { time: 227.04, text: "Just the salt air washing out the stain..." },
+      { time: 232.8, text: "[guitar solo]" },
+      { time: 268.6, text: "Engine idling in the parking bay" },
+      { time: 272.24, text: "Waves rolling in, gray on gray" },
+      { time: 276.58, text: "Look at the water, honey, take it in..." },
+      { time: 281.2, text: "Where you end... is where I begin..." },
+      { time: 285.6, text: "[bass notes fade out]" }
+    ],
+    audioParams: {
+      tempo: 88,
+      type: 'acoustic',
+      chords: [
+        [48, 52, 55], // C
+        [55, 59, 62], // G
+        [57, 60, 64], // Am
+        [53, 57, 60]  // F
+      ]
+    }
   }
 ];

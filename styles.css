@@ -296,7 +296,8 @@ button {
 }
 
 /* ============= PAGE TRANSITION (striped black cover fills, then lifts) ============= */
-/* Full black cover painted by the head script before the page draws, so there is no flash. */
+/* Full black cover painted by the head script before the page draws, so there is no flash.
+   The head script also sets html background to #000 inline, because this CSS file may not be loaded yet. */
 html.page-arrive::after {
   content: "";
   position: fixed;
