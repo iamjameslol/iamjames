@@ -168,17 +168,18 @@ Edit CSS variables in [`styles.css`](styles.css):
 ## Read aloud (Deepgram)
 
 The EPUB reader has a **Read aloud** button. It sends chapter text to `/api/tts`,
-which asks Deepgram for speech with the Aura-2 voices (about 1 second per paragraph).
-The API key stays on the server.
+which asks Deepgram for speech with the Aura-2 voices Thalia (female, default)
+and Arcas (male). The API key stays on the server.
 
 - Local: paste your key after `DEEPGRAM_API_KEY=` in the `.env` file, then run `npm start`. The file is not committed.
 - Vercel: add `DEEPGRAM_API_KEY` in the project settings, then redeploy.
   `api/tts.js` is the server function.
 - GitHub Pages has no server, so the reader falls back to the device voice.
 
-Deepgram costs $30 per 1 million characters, after the $200 free credit.
+Deepgram Aura-2 costs $30 per 1 million characters, after the $200 free credit.
 
 Optional env vars: `DEEPGRAM_MODEL` / `DEEPGRAM_DEFAULT_VOICE` (default `aura-2-thalia-en`).
+Only `aura-2-thalia-en` and `aura-2-arcas-en` are allowed.
 
 Fish Audio is still supported: set `FISH_AUDIO_API_KEY` instead (slow, free tier,
 `FISH_AUDIO_MODEL` default `s3-pro-free`).

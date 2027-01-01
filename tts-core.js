@@ -3,16 +3,10 @@
    Fish Audio is still supported as an option through FISH_AUDIO_API_KEY. */
 "use strict";
 
-/** Deepgram Aura-2 voices. The model name is the voice id. */
+/** Deepgram Aura-2 voices. The model name is the voice id. Only these two are allowed. */
 const DEEPGRAM_VOICES = [
-  { id: "aura-2-thalia-en", name: "Thalia" },
-  { id: "aura-2-helena-en", name: "Helena" },
-  { id: "aura-2-andromeda-en", name: "Andromeda" },
-  { id: "aura-2-asteria-en", name: "Asteria" },
-  { id: "aura-2-athena-en", name: "Athena" },
-  { id: "aura-2-apollo-en", name: "Apollo" },
-  { id: "aura-2-arcas-en", name: "Arcas" },
-  { id: "aura-2-orion-en", name: "Orion" }
+  { id: "aura-2-thalia-en", name: "Thalia (Female)" },
+  { id: "aura-2-arcas-en", name: "Arcas (Male)" }
 ];
 const DEEPGRAM_DEFAULT_VOICE = DEEPGRAM_VOICES[0].id;
 const DEEPGRAM_MAX_CHARS = 2000;
@@ -190,7 +184,7 @@ async function synthesizeDeepgram(text, voiceId) {
       },
       body: JSON.stringify({ text: spoken })
     },
-    20000,
+    45000,
     "Deepgram"
   );
   if (!result.ok) return result.response;

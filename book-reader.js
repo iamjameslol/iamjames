@@ -12,16 +12,11 @@
   const SETTINGS_KEY = "iamjames:reader:settings";
   const VOICE_KEY = "iamjames:reader:voice";
   const TTS_ENDPOINT = "api/tts";
-  // Deepgram Aura-2 voices. GET api/tts can replace this list when another service is set up.
+  // Deepgram Aura-2 voices. Only Thalia and Arcas are allowed. GET api/tts can
+  // replace this list when another service is set up.
   let TTS_VOICES = [
-    { id: "aura-2-thalia-en", name: "Thalia" },
-    { id: "aura-2-helena-en", name: "Helena" },
-    { id: "aura-2-andromeda-en", name: "Andromeda" },
-    { id: "aura-2-asteria-en", name: "Asteria" },
-    { id: "aura-2-athena-en", name: "Athena" },
-    { id: "aura-2-apollo-en", name: "Apollo" },
-    { id: "aura-2-arcas-en", name: "Arcas" },
-    { id: "aura-2-orion-en", name: "Orion" }
+    { id: "aura-2-thalia-en", name: "Thalia (Female)" },
+    { id: "aura-2-arcas-en", name: "Arcas (Male)" }
   ];
   let voiceCatalogLoaded = false;
 
@@ -41,7 +36,7 @@
     pdfDoc: null,
     pdfTotal: 0,
     pdfCurrent: 1,
-    voiceId: TTS_VOICES[0].id
+    voiceId: "aura-2-thalia-en"
   };
 
   // Read-aloud state. Audio comes from Fish Audio through the server; if that is
@@ -802,11 +797,13 @@
     updateSpeakButton();
   }
 
-  // Split paragraphs into text chunks for the voice service. Deepgram answers a
-  // 900-character chunk in about 1 second, and the next chunk is fetched while
-  // the current one plays.
+  // Split paragraphs into text chunks for the voice service. Deepgram needs
+  // about 3 seconds per 100 characters from the server, so chunks stay small:
+  // a short first chunk for a fast start, then 350-character chunks. The next
+  // chunks are fetched while the current one plays.
   function buildSpeechChunks(paragraphs) {
-    const LIMIT = 900;
+    const FIRST_LIMIT = 180;
+    const LIMIT = 350;
     const chunks = [];
     let cur = { text: "", paras: [] };
     function flush() {
@@ -816,19 +813,20 @@
       const text = String(p || "").replace(/\s+/g, " ").trim();
       let rest = text;
       while (rest) {
+        const limit = chunks.length === 0 ? FIRST_LIMIT : LIMIT;
         let piece = rest;
-        if (piece.length > LIMIT) {
-          const cut = piece.slice(0, LIMIT);
+        if (piece.length > limit) {
+          const cut = piece.slice(0, limit);
           const ends = [cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "), cut.lastIndexOf(", ")];
           const at = Math.max.apply(null, ends);
-          if (at > LIMIT * 0.5) piece = piece.slice(0, at + 1);
+          if (at > limit * 0.5) piece = piece.slice(0, at + 1);
           else {
             const sp = cut.lastIndexOf(" ");
             piece = sp > 0 ? piece.slice(0, sp) : cut;
           }
         }
         rest = rest.slice(piece.length).trim();
-        if (cur.text && cur.text.length + 1 + piece.length > LIMIT) flush();
+        if (cur.text && cur.text.length + 1 + piece.length > limit) flush();
         const sep = cur.text ? 1 : 0;
         const start = cur.text.length + sep;
         cur.text = sep ? cur.text + " " + piece : piece;
@@ -842,7 +840,7 @@
     return chunks;
   }
 
-  async function requestSpeech(text) {
+  async function requestSpeechOnce(text) {
     const res = await fetch(TTS_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "audio/mpeg" },
@@ -850,11 +848,23 @@
     });
     const type = (res.headers.get("content-type") || "").toLowerCase();
     if (!res.ok || type.indexOf("audio/") !== 0) {
-      const err = new Error("Fish Audio is not available here.");
+      const err = new Error("The voice service is not available here.");
       err.status = res.status;
       throw err;
     }
     return res.blob();
+  }
+
+  // Try one more time when the server has a short problem (timeout, 5xx) before
+  // giving up on the server voice.
+  async function requestSpeech(text) {
+    try {
+      return await requestSpeechOnce(text);
+    } catch (err) {
+      const code = err && err.status;
+      if (code && code < 500) throw err;
+      return await requestSpeechOnce(text);
+    }
   }
 
   function chunkUrl(token, index) {
@@ -872,8 +882,12 @@
   }
 
   function prefetchChunk(token, index) {
-    if (index >= speak.chunks.length || speak.cache.has(index)) return;
-    chunkUrl(token, index).catch(function () {});
+    const check = function (i) {
+      if (i < 0 || i >= speak.chunks.length || speak.cache.has(i)) return;
+      chunkUrl(token, i).catch(function () {});
+    };
+    check(index);
+    check(index + 1);
   }
 
   function startBrowserSpeech(token) {
@@ -910,6 +924,7 @@
     const chunk = speak.chunks[index];
     if (!chunk) { stopSpeaking(); return; }
     prefetchChunk(token, index + 1);
+    prefetchChunk(token, index + 2);
     if (chunk.paras[0]) highlightParagraph(chunk.paras[0].i);
     let url;
     try {
